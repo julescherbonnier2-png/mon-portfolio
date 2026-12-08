@@ -7,7 +7,7 @@
 <meta name="description" content="Portfolio de Jules Cherbonnier, étudiant en DNMADE Graphisme à Rennes.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
 :root{--ink:#07398A;--bg:#fff;--hot:#ff5a1f;--soft:#eef2fa;--mute:#6a7ca3;--pad:clamp(20px,3vw,40px)}
@@ -17,7 +17,7 @@ a{color:inherit;text-decoration:none}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--hot);outline-offset:4px}
 img{display:block;max-width:100%}
-.serif{font-family:'Newsreader',serif;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.txt{font-family:'Inter',sans-serif;font-size:clamp(15px,1.2vw,18px);line-height:1.6}
 .view{display:none;min-height:100svh}
 .view.on{display:block}
 
@@ -30,31 +30,33 @@ img{display:block;max-width:100%}
 
 /* en-tête */
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);background:linear-gradient(var(--bg) 60%,transparent)}
-.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}.av{width:38px;height:auto;filter:invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover .av{transform:rotate(8deg) scale(1.12)}
 nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 .lang{display:flex;gap:6px;margin-left:8px}
 .lang button{opacity:.45;font-weight:600;transition:opacity .2s,color .2s}
 .lang button:hover,.lang button.on{opacity:1;color:var(--hot)}
 
 /* accueil */
-.hero{min-height:100svh;padding:110px var(--pad) 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.hero p{max-width:26ch;font-size:clamp(16px,1.6vw,22px);line-height:1.3}
-.big{font-weight:800;font-size:clamp(64px,22.5vw,420px);line-height:.78;letter-spacing:-.055em;margin:0 0 -.04em -.04em;white-space:nowrap;user-select:none}
+.intro{height:200vh;position:relative;z-index:3;pointer-events:none}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;padding:110px var(--pad) 0;display:flex;flex-direction:column;justify-content:space-between}
+.stick .txt{max-width:30ch;font-size:clamp(16px,1.5vw,20px)}
+.big{align-self:flex-start;display:inline-block;pointer-events:auto;transform-origin:50% 75%;will-change:transform;font-weight:800;font-size:22vw;line-height:.78;letter-spacing:-.055em;margin:0 0 -.04em;white-space:nowrap;user-select:none}
 .big span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
 .big span:nth-child(2){animation-delay:.05s}.big span:nth-child(3){animation-delay:.1s}.big span:nth-child(4){animation-delay:.15s}
 .big span:nth-child(5){animation-delay:.2s}.big span:nth-child(6){animation-delay:.25s}.big span:nth-child(7){animation-delay:.3s}
 .big span:nth-child(8){animation-delay:.35s}.big span:nth-child(9){animation-delay:.4s}
 @keyframes rise{to{transform:none}}
 .big span.done:hover{transform:rotate(-7deg) translateY(-3%);color:var(--hot)}
-.feat{display:flex;align-items:center;gap:6vw;padding:12vh 0 12vh var(--pad)}
-.feat:nth-of-type(even){flex-direction:row-reverse;padding:12vh var(--pad) 12vh 0}
-.feat-img{flex:0 0 58vw;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
+#feats{position:relative;z-index:1;margin-top:-100vh}
+.feat{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:10vh 0 10vh var(--pad)}
+.feat:nth-of-type(even){flex-direction:row;padding:10vh var(--pad) 10vh 0}
+.feat-img{--r:.75;flex:none;width:min(58vw,calc(82vh*var(--r)));aspect-ratio:var(--r);overflow:hidden;background:var(--soft)}
 .feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .feat:hover .feat-img img{transform:scale(1.05)}
-.feat-txt{flex:1;max-width:34ch}
+.feat-txt{flex:1;max-width:36ch;margin:0 auto;padding:0 var(--pad)}
 .feat-txt h2{font-weight:800;font-size:clamp(32px,4.4vw,68px);line-height:.95;letter-spacing:-.04em;margin-bottom:.4em;transition:color .2s}
 .feat:hover h2{color:var(--hot)}
-.feat-txt .serif{margin-bottom:1.2em}
+.feat-txt .txt{margin-bottom:1.2em}
 .more{display:flex;justify-content:center;padding:4vh var(--pad) 14vh}
 .more a{font-weight:800;font-size:clamp(28px,5vw,72px);letter-spacing:-.04em}
 
@@ -62,20 +64,21 @@ nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 .page{padding:130px var(--pad) 10vh}
 .page h1{font-weight:800;font-size:clamp(48px,11vw,190px);line-height:.85;letter-spacing:-.05em;margin-bottom:.25em}
 .filters{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:28px;font-size:17px}
-.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 6px}
-.card{display:block}
-.card-img{aspect-ratio:5/4;overflow:hidden;background:var(--soft)}
-.card-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
-.card:hover .card-img img{transform:scale(1.06)}
-.card-t{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 34px;font-weight:600;font-size:18px;transition:color .2s,transform .35s}
-.card-t em{font-family:'Newsreader',serif;font-weight:400;color:var(--mute)}
-.card:hover .card-t{color:var(--hot);transform:translateX(8px)}
+.mosaic{display:grid;gap:6px;align-items:start}
+.col{display:flex;flex-direction:column;gap:6px;height:calc(var(--n)*52vh)}
+.tile{position:relative;display:block;overflow:hidden;flex:var(--w) 1 0;min-height:0;background:var(--soft);transition:flex-grow .7s cubic-bezier(.2,.8,.2,1)}
+.tile:hover{flex-grow:3.4}
+.tile img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;transition:transform .9s cubic-bezier(.2,.8,.2,1)}
+.tile:hover img{transform:scale(1.05)}
+.tile-t{position:absolute;inset:auto 0 0 0;display:flex;justify-content:space-between;align-items:baseline;padding:48px 20px 18px;color:#fff;font-weight:600;font-size:clamp(18px,1.6vw,24px);background:linear-gradient(transparent,rgba(7,30,70,.75));transition:padding .4s,color .2s}
+.tile-t em{font:400 15px 'Inter',sans-serif;opacity:.85}
+.tile:hover .tile-t{color:#ffd2bf;padding-left:28px}
 
 /* projet */
 .back{display:inline-block;margin-bottom:6vh;font-size:16px}
 .p-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:end;margin-bottom:8vh}
 .p-head h1{font-weight:800;font-size:clamp(44px,8vw,140px);line-height:.88;letter-spacing:-.05em}
-.p-head .serif{max-width:44ch}.p-head small{display:block;margin-bottom:14px;color:var(--mute);font-size:15px}
+.p-head .txt{max-width:44ch}.p-head small{display:block;margin-bottom:14px;color:var(--mute);font-size:15px}
 .shots{columns:2;column-gap:6px}
 .shots img{width:100%;margin-bottom:6px;background:var(--soft);cursor:zoom-in;break-inside:avoid;transition:opacity .25s}
 .shots img:hover{opacity:.88}
@@ -101,19 +104,19 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 .lb.on{display:flex}.lb img{max-height:92vh;object-fit:contain}
 
 @media(max-width:800px){
- nav{gap:14px;font-size:14px}.logo{font-size:15px}
+ nav{gap:14px;font-size:14px}.logo{font-size:15px}.av{width:30px}
  .feat,.feat:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:20px;padding:7vh var(--pad)}
- .feat-img{flex:none;width:100%}
- .grid{grid-template-columns:1fr}.p-head,.about{grid-template-columns:1fr}
+ .feat-img{width:100%}.feat-txt{padding:0;margin:0}
+ .p-head,.about{grid-template-columns:1fr}
  .shots{columns:1}
 }
-@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.intro{height:100vh}#feats{margin-top:0}}
 </style>
 </head>
 <body>
 
 <header>
-  <a href="#home" class="logo tilt">Jules Cherbonnier</a>
+  <a href="#home" class="logo tilt"><img class="av" src="avatar.png" alt="" onerror="this.remove()">Jules Cherbonnier</a>
   <nav>
     <a href="#realisations" class="tilt" data-nav="realisations" data-i="nav_work"></a>
     <a href="#apropos" class="tilt" data-nav="apropos" data-i="nav_about"></a>
@@ -124,9 +127,11 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
 <main>
   <section class="view" id="v-home">
-    <div class="hero">
-      <p data-i="hero"></p>
-      <h1 class="big" aria-label="Portfolio" id="big"></h1>
+    <div class="intro">
+      <div class="stick">
+        <p class="txt" data-i="hero"></p>
+        <h1 class="big" aria-label="Portfolio" id="big"></h1>
+      </div>
     </div>
     <div id="feats"></div>
     <div class="more"><a href="#realisations" class="tilt" data-i="all"></a></div>
@@ -136,7 +141,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
     <div class="page">
       <h1 data-i="nav_work"></h1>
       <div class="filters" id="filters"></div>
-      <div class="grid" id="grid"></div>
+      <div class="mosaic" id="grid"></div>
     </div>
   </section>
 
@@ -146,7 +151,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
     <div class="page about">
       <div><h1 data-i="about_t"></h1></div>
       <div class="facts">
-        <p class="serif" data-i="about_p"></p>
+        <p class="txt" data-i="about_p"></p>
         <div><b data-i="f_school"></b><p data-i="f_school_v"></p></div>
         <div><b data-i="f_place"></b><p>Rennes, France</p></div>
         <div><b data-i="f_tools"></b><p>Adobe Creative Suite</p></div>
@@ -157,7 +162,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
   <section class="view" id="v-contact">
     <div class="page">
-      <p class="serif" data-i="contact_p"></p>
+      <p class="txt" data-i="contact_p"></p>
       <a class="mail" href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a>
       <div class="contact-links">
         <a class="tilt" href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram @jules._design</a>
@@ -197,28 +202,28 @@ const T={
 
 /* ═══════════ PROJETS ═══════════
    Pour ajouter un projet : copie un bloc, change le titre, le dossier et la liste d'images.
-   home:true = le projet apparaît sur l'accueil. L'ordre de la liste = l'ordre d'affichage. */
+   home:1, 2, 3… = le projet apparaît sur l'accueil, dans cet ordre. L'ordre de la liste = l'ordre d'affichage. */
 const rng=(p,e,a,b)=>Array.from({length:b-a+1},(_,i)=>p+(a+i)+e);
 const P=[
- {id:'written-on-skin',type:'affiche',title:'Opéra – Written on Skin',home:true,folder:'AFFICHES/',files:['affiche-3.jpg','affiche-4.jpg','affiche-5.jpg','affiche-6.jpg'],
+ {id:'written-on-skin',type:'affiche',title:'Opéra – Written on Skin',folder:'AFFICHES/',files:['affiche-3.jpg','affiche-4.jpg','affiche-5.jpg','affiche-6.jpg'],
   fr:"Série d'affiches pour l'opéra Written on Skin.",en:'A series of posters for the opera Written on Skin.'},
- {id:'artists-posters',type:'affiche',title:'Artists Posters',home:true,folder:'AFFICHES/',files:['zola.jpg','ninho.jpg','gazo.jpg','wallace.jpg','timar.jpg'],
+ {id:'artists-posters',type:'affiche',title:'Artists Posters',folder:'AFFICHES/',files:['zola.jpg','ninho.jpg','gazo.jpg','wallace.jpg','timar.jpg'],
   fr:"Une série d'affiches dédiée à des artistes.",en:'A poster series dedicated to music artists.'},
- {id:'bout-du-monde',type:'affiche',title:'Festival Bout du monde',folder:'AFFICHES/',files:['affiche-7.jpg','affiche-8.jpg','affiche-9.jpg','affiche-10.jpg'],
+ {id:'bout-du-monde',type:'affiche',title:'Festival Bout du monde',home:1,folder:'AFFICHES/',files:['affiche-7.jpg','affiche-8.jpg','affiche-9.jpg','affiche-10.jpg'],
   fr:'Affiches pour le festival Bout du monde.',en:'Posters for the Bout du monde festival.'},
  {id:'affiches',type:'affiche',title:'Affiches indépendantes',folder:'AFFICHES/',files:['affiche-1.jpeg','affiche-2.jpeg'],
   fr:'Affiches réalisées hors commande.',en:'Self-initiated posters.'},
- {id:'edulab',type:'identite',title:'Edulab',folder:'LOGOS/',files:['edulab.jpg'],
+ {id:'edulab',type:'identite',title:'Edulab',home:2,folder:'LOGOS/',files:['edulab.jpg'],
   fr:"Création d'un logo.",en:'Logo design.'},
- {id:'editions',type:'edition',title:'Éditions',home:true,folder:'EDITIONS/',files:rng('edition-','.jpeg',1,4),
+ {id:'editions',type:'edition',title:'Éditions',home:3,folder:'EDITIONS/',files:rng('edition-','.jpeg',1,4),
   fr:"Travaux d'édition et de mise en page.",en:'Editorial and layout work.'},
- {id:'voyages',type:'photo',title:'Voyages',home:true,folder:'VOYAGE/',files:rng('voyages-','.jpeg',1,8),
+ {id:'voyages',type:'photo',title:'Voyages',folder:'VOYAGE/',files:rng('voyages-','.jpeg',1,8),
   fr:'Photographies de voyage.',en:'Travel photography.'},
  {id:'portraits',type:'photo',title:'Portraits',folder:'PORTRAIT/',files:['portrait-1.jpeg','portrait-2.jpeg','portrait-4.jpeg','portrait-5.jpeg'],
   fr:'Une série de portraits.',en:'A series of portraits.'},
  {id:'montagnes',type:'photo',title:'Montagnes',folder:'MONTAGNE/',files:rng('montagne-','.jpeg',1,4),
   fr:'Photographies de montagne.',en:'Mountain photography.'},
- {id:'animaux',type:'photo',title:'Animaux',folder:'ANIMAUX/',files:rng('animaux','.jpg',1,17),
+ {id:'animaux',type:'photo',title:'Animaux',home:4,folder:'ANIMAUX/',files:rng('animaux','.jpg',1,17),
   fr:'Photographies animalières.',en:'Wildlife photography.'},
  {id:'rue',type:'photo',title:'Rues',folder:'RUE/',files:['rue-1.jpeg','rue-3.jpeg'],
   fr:'Photographies de rue.',en:'Street photography.'},
@@ -231,11 +236,35 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let lang='fr', filter='all';
 try{lang=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'fr')}catch(e){}
 const t=k=>T[lang][k];
-const img=(p,f,alt)=>`<img src="${p.folder}${f}" alt="${alt||p.title}" loading="lazy" onerror="this.style.minHeight='200px'">`;
+const img=(p,f,eager)=>`<img src="${p.folder}${f}" alt="${p.title}" ${eager?'':'loading="lazy"'} onload="rat(this)" onerror="this.style.minHeight='200px'">`;
+/* la boîte de l'accueil épouse le vrai format de l'image : rien n'est coupé */
+function rat(i){const b=i.closest('.feat-img');if(b)b.style.setProperty('--r',i.naturalWidth/i.naturalHeight)}
 
 /* gros mot d'accueil, lettre par lettre */
 $('#big').innerHTML='Portfolio'.split('').map(c=>`<span aria-hidden="true">${c}</span>`).join('');
 $$('#big span').forEach((s,i)=>setTimeout(()=>s.classList.add('done'),1400+i*50));
+
+/* « Portfolio » occupe toute la largeur */
+function fit(){
+  if(!$('#v-home').classList.contains('on'))return;
+  const b=$('#big'),s=$('.stick'),cs=getComputedStyle(s);
+  b.style.fontSize='100px';
+  b.style.fontSize=(100*(s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/b.offsetWidth)+'px';
+}
+/* au défilement : le mot rétrécit un peu, puis fonce vers l'écran et laisse place au projet derrière */
+const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+function onScroll(){
+  if(reduce||!$('#v-home').classList.contains('on'))return;
+  const p=Math.min(Math.max(scrollY/innerHeight,0),1),b=$('#big');
+  const k=p<.25?1-.12*(p/.25):.88+Math.pow((p-.25)/.75,2.2)*14;
+  b.style.transform=`scale(${k})`;
+  b.style.opacity=p<.5?1:Math.max(0,1-(p-.5)/.4);
+  b.style.pointerEvents=p<.2?'auto':'none';
+  $('.stick .txt').style.opacity=Math.max(0,1-p*3);
+}
+addEventListener('scroll',onScroll,{passive:true});
+addEventListener('resize',()=>{fit();onScroll();if(mob()!==lastMob){lastMob=mob();renderWork()}});
+document.fonts.ready.then(fit);
 
 function renderStatic(){
   document.documentElement.lang=lang;
@@ -243,25 +272,29 @@ function renderStatic(){
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
 }
 function renderHome(){
-  $('#feats').innerHTML=P.filter(p=>p.home).map(p=>`
+  $('#feats').innerHTML=P.filter(p=>p.home).sort((a,b)=>a.home-b.home).map(p=>`
     <a class="feat" href="#projet/${p.id}">
-      <div class="feat-img">${img(p,p.files[0])}</div>
-      <div class="feat-txt"><h2>${p.title}</h2><p class="serif">${p[lang]}</p><span class="tilt">${lang==='fr'?'Voir le projet':'View project'}</span></div>
+      <div class="feat-img">${img(p,p.files[0],1)}</div>
+      <div class="feat-txt"><h2>${p.title}</h2><p class="txt">${p[lang]}</p><span class="tilt">${lang==='fr'?'Voir le projet':'View project'}</span></div>
     </a>`).join('');
 }
+const mob=()=>innerWidth<800; let lastMob=mob();
 function renderWork(){
   const types=['all','affiche','identite','edition','photo'];
   $('#filters').innerHTML=types.map(k=>`<button class="tilt${k===filter?' cur':''}" data-f="${k}">${t(k==='all'?'all_f':k)}</button>`).join('');
-  $('#grid').innerHTML=P.filter(p=>filter==='all'||p.type===filter).map(p=>`
-    <a class="card" href="#projet/${p.id}"><div class="card-img">${img(p,p.files[0])}</div>
-    <div class="card-t"><span>${p.title}</span><em>${t(p.type)}</em></div></a>`).join('');
+  const list=P.filter(p=>filter==='all'||p.type===filter).sort((a,b)=>(a.home||99)-(b.home||99));
+  const nc=mob()?1:2, W=[[1.5,1,1.25,1.5,1,1.25],[1,1.5,1,1.25,1.5,1]];
+  $('#grid').style.gridTemplateColumns=`repeat(${nc},1fr)`;
+  $('#grid').innerHTML=Array.from({length:nc},(_,c)=>{
+    const items=list.filter((_,i)=>i%nc===c);
+    return `<div class="col" style="--n:${Math.max(items.length,2)}">${items.map((p,k)=>`<a class="tile" style="--w:${W[c][k%6]}" href="#projet/${p.id}">${img(p,p.files[0])}<div class="tile-t"><span>${p.title}</span><em>${t(p.type)}</em></div></a>`).join('')}</div>`}).join('');
 }
 function renderProject(id){
   const i=P.findIndex(p=>p.id===id); if(i<0) return location.hash='realisations';
   const p=P[i], n=P[(i+1)%P.length];
   $('#project').innerHTML=`
     <a href="#realisations" class="back tilt">${t('back')}</a>
-    <div class="p-head"><h1>${p.title}</h1><div><small>${t(p.type)}</small><p class="serif">${p[lang]}</p></div></div>
+    <div class="p-head"><h1>${p.title}</h1><div><small>${t(p.type)}</small><p class="txt">${p[lang]}</p></div></div>
     <div class="shots">${p.files.map(f=>img(p,f)).join('')}</div>
     <a class="next" href="#projet/${n.id}"><span>${t('next')}</span><b>${n.title}</b></a>`;
 }
@@ -275,6 +308,7 @@ function route(){
   $$('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===page||(page==='projet'&&a.dataset.nav==='realisations')));
   if(v==='project') renderProject(arg);
   window.scrollTo(0,0);
+  if(v==='home'){fit();onScroll()}
 }
 function setLang(l){
   lang=l; try{localStorage.setItem('lang',l)}catch(e){}
