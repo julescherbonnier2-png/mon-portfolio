@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 
 /* en-tête */
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);background:linear-gradient(var(--bg) 60%,transparent)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}.av{width:64px;height:auto;filter:invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover .av{transform:rotate(8deg) scale(1.12)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}.av{width:64px;height:auto;filter:invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover .av{transform:rotate(8deg) scale(1.12)}
 nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 .lang{display:flex;gap:6px;margin-left:8px}
 .lang button{opacity:.45;font-weight:600;transition:opacity .2s,color .2s}
@@ -249,8 +249,17 @@ $$('#big span').forEach((s,i)=>setTimeout(()=>s.classList.add('done'),1400+i*50)
 function fit(){
   if(!$('#v-home').classList.contains('on'))return;
   const b=$('#big'),s=$('.stick'),cs=getComputedStyle(s);
-  b.style.fontSize='100px';
-  b.style.fontSize=(100*(s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight))/b.offsetWidth)+'px';
+  const avail=s.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+  b.style.fontSize='100px'; b.style.marginLeft='0px';
+  /* marges optiques : on mesure où l'encre du P et du o commence vraiment, pour avoir exactement la même marge à gauche et à droite */
+  const c=document.createElement('canvas').getContext('2d');
+  c.font='800 100px "Bricolage Grotesque"';
+  const first=c.measureText('P'), last=c.measureText('o');
+  const l=Math.max(0,-first.actualBoundingBoxLeft);
+  const r=last.width-last.actualBoundingBoxRight-5.5;
+  const fs=100*avail/(b.offsetWidth-l-r);
+  b.style.fontSize=fs+'px';
+  b.style.marginLeft=(-l*fs/100)+'px';
 }
 /* au défilement : le mot rétrécit un peu, puis fonce vers l'écran et laisse place au projet derrière */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
