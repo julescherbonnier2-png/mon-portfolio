@@ -30,7 +30,7 @@ img{display:block;max-width:100%}
 
 /* en-tête */
 header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);background:linear-gradient(var(--bg) 60%,transparent)}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:18px;letter-spacing:-.02em}.av{width:38px;height:auto;filter:invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover .av{transform:rotate(8deg) scale(1.12)}
+.logo{display:flex;align-items:center;gap:10px;font-weight:800;font-size:20px;letter-spacing:-.02em}.av{width:64px;height:auto;filter:invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);transform:rotate(-7deg);transition:transform .4s cubic-bezier(.3,1.6,.5,1)}.logo:hover .av{transform:rotate(8deg) scale(1.12)}
 nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 .lang{display:flex;gap:6px;margin-left:8px}
 .lang button{opacity:.45;font-weight:600;transition:opacity .2s,color .2s}
@@ -38,22 +38,22 @@ nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 
 /* accueil */
 .intro{height:200vh;position:relative;z-index:3;pointer-events:none}
-.stick{position:sticky;top:0;height:100vh;overflow:hidden;padding:110px var(--pad) 0;display:flex;flex-direction:column;justify-content:space-between}
-.stick .txt{max-width:30ch;font-size:clamp(16px,1.5vw,20px)}
-.big{align-self:flex-start;display:inline-block;pointer-events:auto;transform-origin:50% 75%;will-change:transform;font-weight:800;font-size:22vw;line-height:.78;letter-spacing:-.055em;margin:0 0 -.04em;white-space:nowrap;user-select:none}
-.big span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+.stick{position:sticky;top:0;height:100vh;overflow:hidden;padding:110px var(--pad) 0;display:flex;flex-direction:column;justify-content:flex-end}
+.stick .txt{max-width:30ch;font-size:clamp(16px,1.5vw,20px);margin-bottom:clamp(16px,2.2vw,32px)}
+.big{align-self:flex-start;display:inline-block;pointer-events:auto;transform-origin:50% 75%;font-weight:800;font-size:22vw;line-height:.78;letter-spacing:-.055em;margin:0 0 -.04em;white-space:nowrap;user-select:none}
+.big span{display:inline-block;animation:rise .9s cubic-bezier(.2,.8,.2,1) backwards;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
 .big span:nth-child(2){animation-delay:.05s}.big span:nth-child(3){animation-delay:.1s}.big span:nth-child(4){animation-delay:.15s}
 .big span:nth-child(5){animation-delay:.2s}.big span:nth-child(6){animation-delay:.25s}.big span:nth-child(7){animation-delay:.3s}
 .big span:nth-child(8){animation-delay:.35s}.big span:nth-child(9){animation-delay:.4s}
-@keyframes rise{to{transform:none}}
+@keyframes rise{from{transform:translateY(105%)}}
 .big span.done:hover{transform:rotate(-7deg) translateY(-3%);color:var(--hot)}
 #feats{position:relative;z-index:1;margin-top:-100vh}
-.feat{display:flex;flex-direction:row-reverse;align-items:center;justify-content:space-between;padding:10vh 0 10vh var(--pad)}
+.feat{display:flex;flex-direction:row-reverse;align-items:flex-end;justify-content:flex-start;gap:3vw;padding:10vh 0 10vh var(--pad)}
 .feat:nth-of-type(even){flex-direction:row;padding:10vh var(--pad) 10vh 0}
 .feat-img{--r:.75;flex:none;width:min(58vw,calc(82vh*var(--r)));aspect-ratio:var(--r);overflow:hidden;background:var(--soft)}
 .feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
 .feat:hover .feat-img img{transform:scale(1.05)}
-.feat-txt{flex:1;max-width:36ch;margin:0 auto;padding:0 var(--pad)}
+.feat-txt{flex:0 1 clamp(240px,26vw,420px);margin:0}
 .feat-txt h2{font-weight:800;font-size:clamp(32px,4.4vw,68px);line-height:.95;letter-spacing:-.04em;margin-bottom:.4em;transition:color .2s}
 .feat:hover h2{color:var(--hot)}
 .feat-txt .txt{margin-bottom:1.2em}
@@ -104,9 +104,9 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 .lb.on{display:flex}.lb img{max-height:92vh;object-fit:contain}
 
 @media(max-width:800px){
- nav{gap:14px;font-size:14px}.logo{font-size:15px}.av{width:30px}
+ nav{gap:14px;font-size:14px}.logo{font-size:15px}.av{width:44px}
  .feat,.feat:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:20px;padding:7vh var(--pad)}
- .feat-img{width:100%}.feat-txt{padding:0;margin:0}
+ .feat-img{width:100%}.feat-txt{flex:none;width:100%}
  .p-head,.about{grid-template-columns:1fr}
  .shots{columns:1}
 }
@@ -154,7 +154,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
         <p class="txt" data-i="about_p"></p>
         <div><b data-i="f_school"></b><p data-i="f_school_v"></p></div>
         <div><b data-i="f_place"></b><p>Rennes, France</p></div>
-        <div><b data-i="f_tools"></b><p>Adobe Creative Suite</p></div>
+        <div><b data-i="f_tools"></b><p>Adobe Creative Suite, Figma, VS Code</p></div>
         <a href="cv.pdf" class="tilt" style="justify-self:start" data-i="cv"></a>
       </div>
     </div>
@@ -165,6 +165,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
       <p class="txt" data-i="contact_p"></p>
       <a class="mail" href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a>
       <div class="contact-links">
+        <a class="tilt" href="tel:+33618071867">06 18 07 18 67</a>
         <a class="tilt" href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram @jules._design</a>
       </div>
     </div>
@@ -174,7 +175,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 <footer>
   <span>© 2026 Jules Cherbonnier</span>
   <span data-i="foot"></span>
-  <span><a href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a> &nbsp; <a href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram</a></span>
+  <span><a href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a> &nbsp; <a href="tel:+33618071867">06 18 07 18 67</a> &nbsp; <a href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 
 <div class="lb" id="lb"><img id="lbi" alt=""></div>
@@ -256,9 +257,10 @@ const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
 function onScroll(){
   if(reduce||!$('#v-home').classList.contains('on'))return;
   const p=Math.min(Math.max(scrollY/innerHeight,0),1),b=$('#big');
-  const k=p<.25?1-.12*(p/.25):.88+Math.pow((p-.25)/.75,2.2)*14;
+  const k=p<.25?1-.12*(p/.25):.88+Math.pow((p-.25)/.75,1.6)*9;
   b.style.transform=`scale(${k})`;
-  b.style.opacity=p<.5?1:Math.max(0,1-(p-.5)/.4);
+  b.style.opacity=p<.35?1:Math.max(0,1-(p-.35)/.4);
+  b.style.visibility=p>.78?'hidden':'visible';
   b.style.pointerEvents=p<.2?'auto':'none';
   $('.stick .txt').style.opacity=Math.max(0,1-p*3);
 }
