@@ -1,998 +1,296 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8"/>
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>its_my_way - Portfolio</title>
-  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500&display=swap" rel="stylesheet"/>
-  <style>
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jules Cherbonnier – Portfolio</title>
+<meta name="description" content="Portfolio de Jules Cherbonnier, étudiant en DNMADE Graphisme à Rennes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,400;1,6..72,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--ink:#07398A;--bg:#fff;--hot:#ff5a1f;--soft:#eef2fa;--mute:#6a7ca3;--pad:clamp(20px,3vw,40px)}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--ink);font-family:'Bricolage Grotesque',sans-serif;font-weight:400;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--hot);outline-offset:4px}
+img{display:block;max-width:100%}
+.serif{font-family:'Newsreader',serif;font-size:clamp(18px,1.5vw,22px);line-height:1.5}
+.view{display:none;min-height:100svh}
+.view.on{display:block}
 
-    :root {
-      --blue:  #07398A;
-      --accent: #07398A;
-      --accent-light: #e6f0ff;
-      --cream: #f7f4ef;
-      --white: #ffffff;
-      --muted: #8a9aaa;
-      --rule:  rgba(7,57,138,0.14);
-    }
+/* liens animés : se penchent, changent de couleur, soulignement qui se dessine */
+.tilt{display:inline-block;position:relative;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+.tilt::after{content:'';position:absolute;left:0;right:0;bottom:-3px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .35s}
+.tilt:hover,.tilt:focus-visible,.tilt.cur{color:var(--hot)}
+.tilt:hover{transform:rotate(-4deg) translateY(-2px)}
+.tilt:hover::after,.tilt.cur::after{transform:scaleX(1)}
 
-    html { scroll-behavior: smooth; }
+/* en-tête */
+header{position:fixed;inset:0 0 auto 0;z-index:50;display:flex;justify-content:space-between;align-items:center;padding:20px var(--pad);background:linear-gradient(var(--bg) 60%,transparent)}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}
+nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
+.lang{display:flex;gap:6px;margin-left:8px}
+.lang button{opacity:.45;font-weight:600;transition:opacity .2s,color .2s}
+.lang button:hover,.lang button.on{opacity:1;color:var(--hot)}
 
-    body {
-      background: var(--white);
-      color: var(--blue);
-      font-family: 'Roboto', sans-serif;
-      font-weight: 300;
-      overflow-x: hidden;
-      -webkit-user-select: none;
-      user-select: none;
-    }
+/* accueil */
+.hero{min-height:100svh;padding:110px var(--pad) 0;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
+.hero p{max-width:26ch;font-size:clamp(16px,1.6vw,22px);line-height:1.3}
+.big{font-weight:800;font-size:clamp(64px,22.5vw,420px);line-height:.78;letter-spacing:-.055em;margin:0 0 -.04em -.04em;white-space:nowrap;user-select:none}
+.big span{display:inline-block;transform:translateY(105%);animation:rise .9s cubic-bezier(.2,.8,.2,1) forwards;transition:transform .35s cubic-bezier(.3,1.6,.5,1),color .2s}
+.big span:nth-child(2){animation-delay:.05s}.big span:nth-child(3){animation-delay:.1s}.big span:nth-child(4){animation-delay:.15s}
+.big span:nth-child(5){animation-delay:.2s}.big span:nth-child(6){animation-delay:.25s}.big span:nth-child(7){animation-delay:.3s}
+.big span:nth-child(8){animation-delay:.35s}.big span:nth-child(9){animation-delay:.4s}
+@keyframes rise{to{transform:none}}
+.big span.done:hover{transform:rotate(-7deg) translateY(-3%);color:var(--hot)}
+.feat{display:flex;align-items:center;gap:6vw;padding:12vh 0 12vh var(--pad)}
+.feat:nth-of-type(even){flex-direction:row-reverse;padding:12vh var(--pad) 12vh 0}
+.feat-img{flex:0 0 58vw;overflow:hidden;background:var(--soft);aspect-ratio:4/3}
+.feat-img img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.feat:hover .feat-img img{transform:scale(1.05)}
+.feat-txt{flex:1;max-width:34ch}
+.feat-txt h2{font-weight:800;font-size:clamp(32px,4.4vw,68px);line-height:.95;letter-spacing:-.04em;margin-bottom:.4em;transition:color .2s}
+.feat:hover h2{color:var(--hot)}
+.feat-txt .serif{margin-bottom:1.2em}
+.more{display:flex;justify-content:center;padding:4vh var(--pad) 14vh}
+.more a{font-weight:800;font-size:clamp(28px,5vw,72px);letter-spacing:-.04em}
 
-    /* ══ VUES (pages) ══ */
-    .view { display: none; }
-    .view.active { display: block; }
-    #view-gallery.active { padding-top: 84px; }
-    #view-photographie.active { padding-top: 84px; }
+/* réalisations */
+.page{padding:130px var(--pad) 10vh}
+.page h1{font-weight:800;font-size:clamp(48px,11vw,190px);line-height:.85;letter-spacing:-.05em;margin-bottom:.25em}
+.filters{display:flex;flex-wrap:wrap;gap:8px 28px;margin-bottom:28px;font-size:17px}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:6px 6px}
+.card{display:block}
+.card-img{aspect-ratio:5/4;overflow:hidden;background:var(--soft)}
+.card-img img{width:100%;height:100%;object-fit:cover;object-position:center top;transition:transform .8s cubic-bezier(.2,.8,.2,1)}
+.card:hover .card-img img{transform:scale(1.06)}
+.card-t{display:flex;justify-content:space-between;align-items:baseline;padding:10px 0 34px;font-weight:600;font-size:18px;transition:color .2s,transform .35s}
+.card-t em{font-family:'Newsreader',serif;font-weight:400;color:var(--mute)}
+.card:hover .card-t{color:var(--hot);transform:translateX(8px)}
 
-    /* ══ BURGER ══ */
-    .burger-btn {
-      position: fixed; top: 28px; right: 36px; z-index: 600;
-      width: 48px; height: 48px;
-      display: flex; align-items: center; justify-content: center;
-      cursor: pointer; background: none; border: none;
-    }
-    .burger-box { width: 28px; display: flex; flex-direction: column; gap: 6px; }
-    .burger-box span {
-      display: block; height: 1.5px; background: var(--blue);
-      transition: all 0.4s cubic-bezier(0.76,0,0.24,1); transform-origin: center;
-    }
-    .burger-box span:nth-child(2) { width: 70%; margin-left: auto; }
-    body.menu-open .burger-box span:nth-child(1) { transform: translateY(7.5px) rotate(45deg); }
-    body.menu-open .burger-box span:nth-child(2) { opacity: 0; transform: scaleX(0); }
-    body.menu-open .burger-box span:nth-child(3) { transform: translateY(-7.5px) rotate(-45deg); }
-    body.menu-open .burger-box span { background: var(--accent); }
+/* projet */
+.back{display:inline-block;margin-bottom:6vh;font-size:16px}
+.p-head{display:grid;grid-template-columns:1fr 1fr;gap:var(--pad);align-items:end;margin-bottom:8vh}
+.p-head h1{font-weight:800;font-size:clamp(44px,8vw,140px);line-height:.88;letter-spacing:-.05em}
+.p-head .serif{max-width:44ch}.p-head small{display:block;margin-bottom:14px;color:var(--mute);font-size:15px}
+.shots{columns:2;column-gap:6px}
+.shots img{width:100%;margin-bottom:6px;background:var(--soft);cursor:zoom-in;break-inside:avoid;transition:opacity .25s}
+.shots img:hover{opacity:.88}
+.next{display:block;margin-top:12vh;padding-top:3vh;border-top:2px solid var(--ink)}
+.next span{display:block;font-size:15px;color:var(--mute)}
+.next b{display:block;font-weight:800;font-size:clamp(36px,7vw,110px);letter-spacing:-.05em;line-height:1;transition:color .2s,transform .4s cubic-bezier(.3,1.6,.5,1);transform-origin:left}
+.next:hover b{color:var(--hot);transform:rotate(-2deg) translateX(10px)}
 
-    /* ══ MENU PLEIN ÉCRAN ══ */
-    .fullmenu {
-      position: fixed; inset: 0; background: var(--blue); z-index: 500;
-      display: flex; flex-direction: column; align-items: stretch; justify-content: center;
-      padding: 90px 10vw;
-      clip-path: circle(0% at calc(100% - 60px) 52px);
-      transition: clip-path 0.75s cubic-bezier(0.76,0,0.24,1);
-      pointer-events: none;
-      overflow-y: auto;
-    }
-    body.menu-open .fullmenu { clip-path: circle(150% at calc(100% - 60px) 52px); pointer-events: all; }
-    .menu-nav { list-style: none; display: flex; flex-direction: column; gap: 2px; margin-bottom: 48px; }
-    .menu-nav li { overflow: hidden; }
-    .menu-nav a {
-      display: block;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;
-      font-size: clamp(24px, 3.4vw, 48px); line-height: 1.12;
-      color: var(--cream); text-decoration: none; letter-spacing: -1px;
-      transform: translateY(110%);
-      transition: transform 0.7s cubic-bezier(0.76,0,0.24,1), color 0.2s;
-    }
-    .menu-nav a:hover { color: #9fc1f0; }
-    body.menu-open .menu-nav li:nth-child(1) a { transform: translateY(0); transition-delay: 0.10s; }
-    body.menu-open .menu-nav li:nth-child(2) a { transform: translateY(0); transition-delay: 0.15s; }
-    body.menu-open .menu-nav li:nth-child(3) a { transform: translateY(0); transition-delay: 0.20s; }
-    body.menu-open .menu-nav li:nth-child(4) a { transform: translateY(0); transition-delay: 0.25s; }
-    body.menu-open .menu-nav li:nth-child(5) a { transform: translateY(0); transition-delay: 0.30s; }
-    body.menu-open .menu-nav li:nth-child(6) a { transform: translateY(0); transition-delay: 0.35s; }
-    body.menu-open .menu-nav li:nth-child(7) a { transform: translateY(0); transition-delay: 0.40s; }
-    body.menu-open .menu-nav li:nth-child(8) a { transform: translateY(0); transition-delay: 0.45s; }
-    .menu-footer {
-      display: flex; justify-content: space-between; align-items: flex-end;
-      opacity: 0; transition: opacity 0.4s 0.55s;
-    }
-    body.menu-open .menu-footer { opacity: 1; }
-    .menu-email { font-size: 13px; color: rgba(247,244,239,0.35); letter-spacing: 0.06em; }
-    .menu-socials { display: flex; gap: 24px; }
-    .menu-socials a {
-      font-size: 11px; color: rgba(247,244,239,0.3);
-      text-decoration: none; letter-spacing: 0.15em; text-transform: uppercase;
-      transition: color 0.2s;
-    }
-    .menu-socials a:hover { color: #9fc1f0; }
+/* à propos / contact */
+.about{display:grid;grid-template-columns:1.4fr 1fr;gap:8vw;align-items:start}
+.about h1{margin-bottom:0}
+.facts{display:grid;gap:26px;padding-top:1.2em}
+.facts b{display:block;font-weight:600;font-size:15px;color:var(--mute);margin-bottom:4px}
+.facts p{font-size:20px}
+.mail{display:inline-block;font-weight:800;font-size:clamp(28px,6.4vw,110px);letter-spacing:-.05em;line-height:1;margin:.3em 0 .5em;word-break:break-all;transition:color .2s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.mail:hover{color:var(--hot);transform:rotate(-1.5deg)}
+.contact-links{display:flex;gap:36px;flex-wrap:wrap;font-size:20px}
 
-    /* ══ LOGO ══ */
-    .site-logo {
-      position: fixed; top: 30px; left: 36px; z-index: 600;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 600;
-      font-size: 20px; letter-spacing: 0.04em;
-      color: var(--accent); text-decoration: none; transition: color 0.3s;
-    }
+footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;padding:28px var(--pad);background:var(--ink);color:#fff;font-size:15px}
+footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
-    /* ══ PAGE HEADER (HERO / ACCUEIL) ══ */
-    .page-header {
-      padding: 200px 40px 100px;
-      display: flex; justify-content: center; align-items: center;
-      min-height: 100vh;
-      flex-direction: column;
-      text-align: center;
-    }
-    .header-eyebrow {
-      display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-      font-size: 10px; letter-spacing: 0.25em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 24px;
-      opacity: 0; animation: up 0.9s 0.1s forwards;
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-    }
-    .header-eyebrow::before { content:''; width: 24px; height: 1.5px; background: var(--accent); }
-    .header-eyebrow::after  { content:''; width: 24px; height: 1.5px; background: var(--accent); }
-    .title-row {
-      display: flex; align-items: center; justify-content: center;
-      gap: 18px; margin-bottom: 24px;
-    }
-    .page-title {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;
-      font-size: clamp(52px, 8vw, 96px); line-height: 1.05; letter-spacing: -2px;
-      color: var(--blue);
-      opacity: 0; animation: up 0.9s 0.2s forwards;
-    }
-    .page-title em { font-style: italic; color: var(--accent); }
-    .header-description {
-      font-size: 16px;
-      color: var(--muted);
-      max-width: 600px;
-      line-height: 1.8;
-      margin: 0 auto 40px;
-      opacity: 0; animation: up 0.9s 0.3s forwards;
-      letter-spacing: 0.02em;
-      font-family: 'Roboto', sans-serif;
-      font-weight: 300;
-    }
-    .cta-button {
-      display: inline-block;
-      padding: 14px 40px;
-      background: var(--accent);
-      color: var(--white);
-      text-decoration: none;
-      font-size: 12px;
-      letter-spacing: 0.15em;
-      text-transform: uppercase;
-      border: 1px solid var(--accent);
-      border-radius: 4px;
-      transition: all 0.3s;
-      opacity: 0; animation: up 0.9s 0.4s forwards;
-      cursor: pointer;
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-    }
-    .cta-button:hover {
-      background: transparent;
-      color: var(--accent);
-    }
+.lb{position:fixed;inset:0;z-index:100;background:rgba(7,25,60,.96);display:none;align-items:center;justify-content:center;padding:30px;cursor:zoom-out}
+.lb.on{display:flex}.lb img{max-height:92vh;object-fit:contain}
 
-    .home-avatar {
-      width: 140px; flex-shrink: 0;
-      opacity: 0; animation: up 0.9s 0.05s forwards, tilt 0.9s 0.05s forwards;
-    }
-    .home-avatar img {
-      width: 100%; display: block;
-      filter: invert(20%) sepia(54%) saturate(3742%) hue-rotate(202deg) brightness(90%) contrast(101%);
-      cursor: pointer;
-      transform-origin: 60% 85%;
-    }
-    .home-avatar img:hover {
-      animation: avatarWiggle 0.7s ease;
-    }
-    @keyframes tilt {
-      from { transform: rotate(0deg); }
-      to   { transform: rotate(-7deg); }
-    }
-    @keyframes avatarWiggle {
-      0%, 100% { transform: rotate(0deg) scale(1); }
-      15%  { transform: rotate(-10deg) scale(1.07) translateY(-3px); }
-      30%  { transform: rotate(9deg) scale(0.95); }
-      45%  { transform: rotate(-11deg) scale(1.05); }
-      60%  { transform: rotate(7deg) scale(0.97); }
-      75%  { transform: rotate(-4deg) scale(1.03); }
-    }
-
-
-    /* ══ NAV STICKY (catégories, dans la vue galerie) ══ */
-    .cat-nav {
-      position: sticky; top: 84px; z-index: 100;
-      background: var(--white); border-bottom: 1px solid var(--rule);
-      padding: 0 40px; display: flex; overflow-x: auto; scrollbar-width: none;
-      transition: transform 0.3s ease;
-    }
-    .cat-nav.nav-hidden { transform: translateY(-220px); }
-    .cat-nav::-webkit-scrollbar { display: none; }
-    .cat-tab {
-      flex-shrink: 0; padding: 15px 20px;
-      border: none; border-bottom: 2px solid transparent;
-      background: none; font-family: 'Roboto', sans-serif;
-      font-size: 11px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
-      color: var(--muted); cursor: pointer;
-      transition: color 0.2s, border-color 0.2s; text-decoration: none;
-      display: flex; align-items: center; gap: 7px;
-    }
-    .cat-tab:hover { color: var(--accent); }
-    .cat-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
-
-    /* ══ SOUS-NAV (sous-catégories, ex: Photographies) ══ */
-    .subcat-nav {
-      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none;
-      margin-bottom: 36px; padding-bottom: 14px; border-bottom: 1px solid var(--rule);
-    }
-    .subcat-nav::-webkit-scrollbar { display: none; }
-    .subcat-tab {
-      flex-shrink: 0; padding: 8px 18px;
-      font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase;
-      color: var(--muted); text-decoration: none;
-      border: 1px solid var(--rule); border-radius: 20px;
-      transition: all 0.2s;
-      font-family: 'Roboto', sans-serif; font-weight: 500;
-    }
-    .subcat-tab:hover, .subcat-tab.active {
-      color: var(--white); background: var(--accent); border-color: var(--accent);
-    }
-
-    /* ══ SECTION CATÉGORIE ══ */
-    .cat-section { padding: 56px 40px 0; scroll-margin-top: 140px; }
-    .cat-section:last-of-type { padding-bottom: 72px; }
-
-    .cat-header {
-      display: flex; align-items: center; justify-content: space-between;
-      margin-bottom: 24px; padding-bottom: 14px;
-      border-bottom: 1px solid var(--rule);
-    }
-    .cat-title {
-      display: flex; align-items: center; gap: 12px;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400;
-      font-size: 28px; letter-spacing: -0.5px; color: var(--blue);
-    }
-    .cat-icon { font-size: 20px; }
-    .cat-badge {
-      font-size: 10px; font-weight: 500; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--accent); padding: 5px 12px; border: 1px solid var(--accent);
-      border-radius: 4px;
-      background: var(--accent-light);
-      font-family: 'Roboto', sans-serif;
-    }
-
-    /* ══ BLOC SOUS-CATÉGORIE ══ */
-    .subcat-block { margin-bottom: 52px; scroll-margin-top: 140px; }
-    .subcat-block:last-child { margin-bottom: 0; }
-    .subcat-title {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400;
-      font-size: 20px; margin-bottom: 16px; color: var(--blue);
-    }
-
-    /* ══ GRILLE 3 colonnes, format 3:4 ══ */
-    #grid-affiches-independantes { margin-bottom: 44px; }
-    .photo-grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 6px;
-    }
-
-    /* ══ SÉRIE EN SLIDER HORIZONTAL (ex: Affiches) ══ */
-    .series-block { margin-bottom: 44px; }
-    .series-block:last-child { margin-bottom: 0; }
-    .series-title {
-      display: flex; align-items: center; gap: 10px;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 400;
-      font-size: 15px; letter-spacing: 0.04em; color: var(--blue);
-      margin-bottom: 14px;
-    }
-    .series-title::after { content: ''; flex: 1; height: 1px; background: var(--rule); }
-    .series-hint {
-      display: flex; align-items: center; gap: 6px;
-      font-family: 'Roboto', sans-serif; font-size: 11px; letter-spacing: 0.06em;
-      color: var(--muted); margin: -6px 0 14px;
-    }
-    .series-hint span { display: inline-block; animation: hintNudge 1.4s ease-in-out infinite; }
-    @keyframes hintNudge {
-      0%, 100% { transform: translateX(0); }
-      50% { transform: translateX(5px); }
-    }
-    .series-viewport { position: relative; }
-    .series-fade {
-      position: absolute; top: 0; right: 0; bottom: 4px; width: 56px;
-      background: linear-gradient(to right, rgba(255,255,255,0), var(--white));
-      pointer-events: none;
-      transition: opacity 0.25s ease;
-    }
-    .series-nav {
-      position: absolute; top: 50%; transform: translateY(-50%);
-      width: 38px; height: 38px; border-radius: 50%;
-      background: var(--white); border: 1px solid var(--rule);
-      box-shadow: 0 6px 16px rgba(7,57,138,0.18);
-      display: flex; align-items: center; justify-content: center;
-      font-size: 18px; color: var(--accent); cursor: pointer;
-      z-index: 6; transition: opacity 0.2s, background 0.2s, color 0.2s;
-    }
-    .series-nav:hover { background: var(--accent); color: var(--white); }
-    .series-nav.is-hidden { opacity: 0; pointer-events: none; }
-    .series-nav-prev { left: 6px; }
-    .series-nav-next { right: 6px; }
-    .series-row {
-      display: flex; gap: 10px;
-      overflow-x: auto; scroll-snap-type: x proximity;
-      scrollbar-width: none; padding-bottom: 4px;
-    }
-    .series-row::-webkit-scrollbar { display: none; }
-    .series-row .photo-card {
-      flex: 0 0 auto; width: calc((100% - 12px) / 3);
-      scroll-snap-align: start;
-    }
-
-    /* ══ CARTE PHOTO ══ */
-    .photo-card {
-      position: relative;
-      aspect-ratio: 3 / 4;
-      overflow: hidden;
-      background: #d8dde2;
-      cursor: pointer;
-      border-radius: 4px;
-      border: 2px solid transparent;
-      transition: border 0.3s;
-    }
-    .photo-card:hover {
-      border-color: var(--accent);
-    }
-    .photo-bg {
-      position: absolute; inset: 0;
-      background-size: cover;
-      background-position: center top;
-      background-repeat: no-repeat;
-      transition: transform 0.7s cubic-bezier(0.76,0,0.24,1), filter 0.3s;
-      filter: saturate(0.88) brightness(0.98);
-      pointer-events: none;
-    }
-    .photo-card.fit-contain { background: var(--cream); }
-    .photo-card.fit-contain .photo-bg {
-      background-size: contain;
-      background-position: center center;
-    }
-    .photo-card:hover .photo-bg {
-      transform: scale(1.06);
-      filter: saturate(1.05) brightness(1.02);
-    }
-    .photo-overlay {
-      position: absolute; inset: 0; z-index: 5;
-      background: linear-gradient(to top, rgba(7,57,138,0.78) 0%, transparent 48%);
-      opacity: 0; transition: opacity 0.3s;
-      display: flex; flex-direction: column; justify-content: flex-end;
-      padding: 16px 14px; pointer-events: none;
-    }
-    .photo-card:hover .photo-overlay { opacity: 1; }
-    .photo-meta {
-      transform: translateY(8px); opacity: 0;
-      transition: transform 0.3s 0.04s, opacity 0.3s 0.04s;
-    }
-    .photo-card:hover .photo-meta { transform: none; opacity: 1; }
-    .photo-num {
-      font-size: 9px; letter-spacing: 0.2em; color: #cfe0f9;
-      margin-bottom: 3px;
-      font-family: 'Roboto', sans-serif;
-      font-weight: 500;
-    }
-
-    /* ══ FOOTER ══ */
-    footer {
-      background: var(--blue); border-top: 1px solid rgba(255,255,255,0.1);
-      padding: 32px 40px; display: flex; flex-direction: column;
-      align-items: center; gap: 16px;
-    }
-    .footer-copy { font-size: 11px; color: rgba(247,244,239,0.28); letter-spacing: 0.1em; text-align: center; font-family: 'Roboto', sans-serif; }
-
-    /* ══ LIGHTBOX ══ */
-    .lightbox {
-      position: fixed; inset: 0; z-index: 1000;
-      background: rgba(14,14,16,0.96);
-      display: none; align-items: center; justify-content: center;
-      padding: 60px 30px;
-      cursor: zoom-out;
-    }
-    .lightbox.active { display: flex; }
-    .lightbox-img {
-      max-width: 90vw; max-height: 88vh;
-      object-fit: contain;
-      border-radius: 4px;
-      box-shadow: 0 20px 60px rgba(0,0,0,0.4);
-      cursor: grab;
-      transition: transform 0.25s ease-out, box-shadow 0.25s ease-out;
-      will-change: transform;
-      user-select: none;
-      -webkit-user-drag: none;
-    }
-    .lightbox-img.dragging {
-      cursor: grabbing;
-      transition: box-shadow 0.25s ease-out;
-      box-shadow: 0 30px 80px rgba(0,0,0,0.55);
-    }
-    .lightbox-close {
-      position: fixed; top: 24px; right: 32px;
-      background: none; border: none; color: var(--cream);
-      font-size: 32px; line-height: 1; cursor: pointer;
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
-    }
-
-    @keyframes up {
-      from { opacity: 0; transform: translateY(16px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-
-    /* ══ SECTIONS À PROPOS / CONTACT ══ */
-    .section-block { padding: 100px 40px; }
-    .section-title {
-      font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; font-weight: 300;
-      font-size: clamp(36px, 5vw, 56px); letter-spacing: -1px;
-      text-align: center; margin-bottom: 20px; color: var(--blue);
-    }
-    .section-title em { font-style: italic; color: var(--accent); }
-
-    .about-section { background: var(--cream); scroll-margin-top: 20px; }
-    .about-grid {
-      display: grid; grid-template-columns: 1.2fr 1fr; gap: 60px;
-      max-width: 1000px; margin: 50px auto 0; align-items: start;
-    }
-    .about-text p {
-      color: var(--muted); font-size: 16px; line-height: 1.9;
-      margin-bottom: 20px; font-weight: 300;
-    }
-    .info-list { display: flex; flex-direction: column; gap: 16px; }
-    .info-card {
-      background: var(--white); border: 1px solid var(--rule);
-      border-left: 3px solid var(--accent); border-radius: 4px; padding: 22px 24px;
-    }
-    .info-card h3 {
-      font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase;
-      color: var(--accent); margin-bottom: 8px; font-weight: 500;
-    }
-    .info-card p { font-size: 15px; color: var(--blue); font-weight: 400; }
-
-    .contact-section { text-align: center; scroll-margin-top: 20px; }
-    .contact-intro { max-width: 500px; margin: 0 auto 50px; color: var(--muted); font-size: 16px; font-weight: 300; }
-    .contact-methods { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; }
-    .contact-method {
-      display: flex; align-items: center; gap: 10px;
-      padding: 15px 26px; border: 1px solid var(--rule); border-radius: 4px;
-      text-decoration: none; color: var(--blue); font-size: 14px; font-weight: 400;
-      transition: all 0.3s;
-    }
-    .contact-method:hover { border-color: var(--accent); color: var(--accent); background: var(--accent-light); }
-    .contact-icon { font-size: 17px; display: inline-flex; align-items: center; }
-
-    /* ══ RESPONSIVE ══ */
-    @media (max-width: 900px) {
-      .page-header, .cat-section { padding-left: 20px; padding-right: 20px; }
-      .cat-nav { padding: 0 20px; }
-      footer { padding: 24px 20px; }
-      .burger-btn { right: 16px; }
-      .site-logo { left: 16px; }
-      .about-grid { grid-template-columns: 1fr; gap: 32px; }
-    }
-    @media (max-width: 560px) {
-      .photo-grid { grid-template-columns: repeat(2,1fr); }
-      .page-title { font-size: clamp(36px, 6vw, 52px); }
-      .header-description { font-size: 14px; }
-      .section-block { padding: 70px 20px; }
-      .title-row { flex-direction: column; gap: 10px; }
-      .home-avatar { width: 100px; }
-      .series-row .photo-card { width: calc((100% - 6px) / 2); }
-    }
-  </style>
+@media(max-width:800px){
+ nav{gap:14px;font-size:14px}.logo{font-size:15px}
+ .feat,.feat:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:20px;padding:7vh var(--pad)}
+ .feat-img{flex:none;width:100%}
+ .grid{grid-template-columns:1fr}.p-head,.about{grid-template-columns:1fr}
+ .shots{columns:1}
+}
+@media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}}
+</style>
 </head>
 <body>
 
-<a href="#home" class="site-logo" id="siteLogo">its_my_way.</a>
+<header>
+  <a href="#home" class="logo tilt">Jules Cherbonnier</a>
+  <nav>
+    <a href="#realisations" class="tilt" data-nav="realisations" data-i="nav_work"></a>
+    <a href="#apropos" class="tilt" data-nav="apropos" data-i="nav_about"></a>
+    <a href="#contact" class="tilt" data-nav="contact" data-i="nav_contact"></a>
+    <div class="lang"><button data-l="fr">FR</button><span>/</span><button data-l="en">EN</button></div>
+  </nav>
+</header>
 
-<button class="burger-btn" id="burgerBtn" aria-label="Menu">
-  <div class="burger-box"><span></span><span></span><span></span></div>
-</button>
-
-<div class="fullmenu" id="fullMenu">
-  <div>
-    <ul class="menu-nav">
-      <li><a href="#home" class="menu-link">Accueil</a></li>
-      <li><a href="#photographies" class="menu-link">Photographies</a></li>
-      <li><a href="#affiches" class="menu-link">Affiches</a></li>
-      <li><a href="#logo" class="menu-link">Logos</a></li>
-      <li><a href="#web" class="menu-link">Webs</a></li>
-      <li><a href="#editions" class="menu-link">Éditions</a></li>
-      <li><a href="#apropos" class="menu-link">À propos</a></li>
-      <li><a href="#contact" class="menu-link">Contact</a></li>
-    </ul>
-  </div>
-  <div class="menu-footer">
-    <div class="menu-email">jules.cherbonnier.pro@gmail.com</div>
-    <div class="menu-socials">
-      <a href="https://www.instagram.com/jules._design/" target="_blank">Instagram</a>
+<main>
+  <section class="view" id="v-home">
+    <div class="hero">
+      <p data-i="hero"></p>
+      <h1 class="big" aria-label="Portfolio" id="big"></h1>
     </div>
-  </div>
-</div>
+    <div id="feats"></div>
+    <div class="more"><a href="#realisations" class="tilt" data-i="all"></a></div>
+  </section>
 
-<!-- ══════════ VUE 1 : ACCUEIL ══════════ -->
-<div id="view-home" class="view">
-  <header id="home" class="page-header">
-    <div class="header-eyebrow">Étudiant DNMADE Graphisme</div>
-    <div class="title-row">
-      <h1 class="page-title">Mon<br><em>Portfolio.</em></h1>
-      <div class="home-avatar"><img src="avatar.png" alt="Illustration portrait de Jules"></div>
+  <section class="view" id="v-work">
+    <div class="page">
+      <h1 data-i="nav_work"></h1>
+      <div class="filters" id="filters"></div>
+      <div class="grid" id="grid"></div>
     </div>
-    <p class="header-description">Étudiant en 2ème année de DNMADE Graphisme à Rennes, je capture et je crée — entre photographie, affiche et design graphique. Bienvenue dans mon univers visuel.</p>
-    <a href="#photographies" class="cta-button">Découvrir</a>
-  </header>
+  </section>
 
-  <section class="section-block about-section" id="apropos">
-    <h2 class="section-title">À propos <em>de moi</em></h2>
-    <div class="about-grid">
-      <div class="about-text">
-        <p>Passionné de création visuelle depuis toujours, j'ai choisi le DNMADE Graphisme pour transformer cette passion en véritable pratique : identité visuelle, affiche, web, édition... j'aime toucher à tout pour construire un regard qui m'est propre. La photographie occupe une place à part dans mon travail, comme un terrain d'expérimentation libre en dehors du cadre scolaire.</p>
-        <p>À travers ce portfolio, je cherche autant à montrer mes réalisations qu'à provoquer des rencontres : collaborations, retours, opportunités... Si un projet t'inspire ou que tu veux simplement échanger, n'hésite pas à me contacter.</p>
-      </div>
-      <div class="info-list">
-        <div class="info-card">
-          <h3>Formation</h3>
-          <p>DNMADE Graphisme — 2ème année</p>
-        </div>
-        <div class="info-card">
-          <h3>Localisation</h3>
-          <p>Rennes, France</p>
-        </div>
-        <div class="info-card">
-          <h3>Outils</h3>
-          <p>Suite Adobe (Illustrator, Photoshop...)</p>
-        </div>
+  <section class="view" id="v-project"><div class="page" id="project"></div></section>
+
+  <section class="view" id="v-about">
+    <div class="page about">
+      <div><h1 data-i="about_t"></h1></div>
+      <div class="facts">
+        <p class="serif" data-i="about_p"></p>
+        <div><b data-i="f_school"></b><p data-i="f_school_v"></p></div>
+        <div><b data-i="f_place"></b><p>Rennes, France</p></div>
+        <div><b data-i="f_tools"></b><p>Adobe Creative Suite</p></div>
+        <a href="cv.pdf" class="tilt" style="justify-self:start" data-i="cv"></a>
       </div>
     </div>
   </section>
 
-  <section class="section-block contact-section" id="contact">
-    <h2 class="section-title">Discutons <em>ensemble</em></h2>
-    <p class="contact-intro">Une question, un projet, une envie de collaborer ? N'hésitez pas à me contacter.</p>
-    <div class="contact-methods">
-      <a href="mailto:jules.cherbonnier.pro@gmail.com" class="contact-method">
-        <span class="contact-icon">✉️</span> jules.cherbonnier.pro@gmail.com
-      </a>
-      <a href="tel:+33618071867" class="contact-method">
-        <span class="contact-icon">📞</span> 06 18 07 18 67
-      </a>
-      <a href="https://www.instagram.com/jules._design/" target="_blank" class="contact-method">
-        <span class="contact-icon">
-          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-            <rect x="3" y="3" width="18" height="18" rx="5"/>
-            <circle cx="12" cy="12" r="4"/>
-            <circle cx="17.3" cy="6.7" r="0.6" fill="currentColor" stroke="none"/>
-          </svg>
-        </span> @jules._design
-      </a>
+  <section class="view" id="v-contact">
+    <div class="page">
+      <p class="serif" data-i="contact_p"></p>
+      <a class="mail" href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a>
+      <div class="contact-links">
+        <a class="tilt" href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram @jules._design</a>
+      </div>
     </div>
   </section>
-</div>
+</main>
 
-<!-- ══════════ VUE 2 : GALERIE (catégories) ══════════ -->
-<div id="view-gallery" class="view">
-
-  <nav class="cat-nav">
-    <a href="#affiches"       class="cat-tab" data-target="affiches">Affiches</a>
-    <a href="#logo"           class="cat-tab" data-target="logo">Logos</a>
-    <a href="#web"            class="cat-tab" data-target="web">Webs</a>
-    <a href="#editions"       class="cat-tab" data-target="editions">Éditions</a>
-  </nav>
-
-  <!-- ══════════ AFFICHES ══════════ -->
-  <section class="cat-section" id="affiches">
-    <div class="cat-header">
-      <div class="cat-title"><span class="cat-icon">🎨</span> Affiches</div>
-    </div>
-    <div id="affiches-series"></div>
-    <div class="series-title">Indépendantes</div>
-    <div class="photo-grid" id="grid-affiches-independantes"></div>
-  </section>
-
-  <!-- ══════════ LOGO ══════════ -->
-  <section class="cat-section" id="logo">
-    <div class="cat-header">
-      <div class="cat-title"><span class="cat-icon">✏️</span> Logos</div>
-    </div>
-    <div class="photo-grid" id="grid-logos"></div>
-  </section>
-
-  <!-- ══════════ WEB ══════════ -->
-  <section class="cat-section" id="web">
-    <div class="cat-header">
-      <div class="cat-title"><span class="cat-icon">🌐</span> Webs</div>
-      <div class="cat-badge">Bientôt</div>
-    </div>
-    <div class="photo-grid" id="grid-webs"></div>
-  </section>
-
-  <!-- ══════════ ÉDITIONS ══════════ -->
-  <section class="cat-section" id="editions">
-    <div class="cat-header">
-      <div class="cat-title"><span class="cat-icon">📚</span> Éditions</div>
-    </div>
-    <div class="photo-grid" id="grid-editions"></div>
-  </section>
-
-</div>
-
-<!-- ══════════ VUE 3 : PHOTOGRAPHIES (page à part) ══════════ -->
-<div id="view-photographie" class="view">
-
-  <nav class="cat-nav">
-    <a href="#photo-rue"       class="cat-tab" data-target="photo-rue">Rues</a>
-    <a href="#photo-animaux"   class="cat-tab" data-target="photo-animaux">Animaux</a>
-    <a href="#photo-sport"     class="cat-tab" data-target="photo-sport">Sports</a>
-    <a href="#photo-festivals" class="cat-tab" data-target="photo-festivals">Festivals</a>
-    <a href="#photo-portraits" class="cat-tab" data-target="photo-portraits">Portraits</a>
-    <a href="#photo-montagne"  class="cat-tab" data-target="photo-montagne">Montagnes</a>
-    <a href="#photo-voyage"    class="cat-tab" data-target="photo-voyage">Voyages</a>
-  </nav>
-
-  <section class="cat-section" id="photographies">
-    <div class="cat-header">
-      <div class="cat-title"><span class="cat-icon">📷</span> Photographies</div>
-    </div>
-
-    <div class="subcat-block" id="photo-rue">
-      <h3 class="subcat-title">Rues</h3>
-      <div class="photo-grid" id="grid-photo-rue"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-animaux">
-      <h3 class="subcat-title">Animaux</h3>
-      <div class="photo-grid" id="grid-photo-animaux"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-sport">
-      <h3 class="subcat-title">Sports</h3>
-      <div class="photo-grid" id="grid-photo-sport"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-festivals">
-      <h3 class="subcat-title">Festivals</h3>
-      <div class="photo-grid" id="grid-photo-festivals"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-portraits">
-      <h3 class="subcat-title">Portraits</h3>
-      <div class="photo-grid" id="grid-photo-portraits"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-montagne">
-      <h3 class="subcat-title">Montagnes</h3>
-      <div class="photo-grid" id="grid-photo-montagne"></div>
-    </div>
-
-    <div class="subcat-block" id="photo-voyage">
-      <h3 class="subcat-title">Voyages</h3>
-      <div class="photo-grid" id="grid-photo-voyage"></div>
-    </div>
-  </section>
-
-</div>
-
-<!-- FOOTER -->
 <footer>
-  <p class="footer-copy">&copy; 2026 its_my_way. Tous droits réservés.</p>
+  <span>© 2026 Jules Cherbonnier</span>
+  <span data-i="foot"></span>
+  <span><a href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a> &nbsp; <a href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 
-<!-- ══════════ LIGHTBOX (agrandissement des images) ══════════ -->
-<div class="lightbox" id="lightbox">
-  <button class="lightbox-close" id="lightboxClose" aria-label="Fermer">&times;</button>
-  <img class="lightbox-img" id="lightboxImg" alt="Image agrandie">
-</div>
+<div class="lb" id="lb"><img id="lbi" alt=""></div>
 
 <script>
-  /* ══════════════════════════════════════════════════════════
-     TES PHOTOS / CRÉATIONS
-     ──────────────────────────────────────────────────────────
-     Pour ajouter une image : dépose le fichier dans le dossier
-     "images/<dossier>/" de ton dépôt GitHub, puis ajoute juste
-     son nom dans la liste correspondante ci-dessous.
-     Exemple : 'rue-01.jpg', 'rue-02.jpg', ...
-     L'ordre de la liste = l'ordre d'affichage sur le site.
-     ══════════════════════════════════════════════════════════ */
-  /* ══════════════════════════════════════════════════════════
-     AFFICHES — organisées par série
-     ──────────────────────────────────────────────────────────
-     Chaque série a un titre et sa propre liste de fichiers.
-     Pour ajouter une nouvelle série (différente de la première),
-     ajoute simplement un nouvel objet { title, folder, files }
-     ci-dessous : elle apparaîtra dans son propre slider, séparée
-     des autres.
-     ══════════════════════════════════════════════════════════ */
-  const affichesSeries = [
-    {
-      title: 'Opéra - Written on skin',
-      folder: 'AFFICHES/',
-      files: ['affiche-3.jpg', 'affiche-4.jpg', 'affiche-5.jpg', 'affiche-6.jpg'],
-    },
-    {
-      title: 'Artists Posters',
-      folder: 'AFFICHES/',
-      files: ['zola.jpg', 'ninho.jpg', 'gazo.jpg', 'wallace.jpg', 'timar.jpg'],
-    },
-    {
-      title: 'Festival - Bout du monde',
-      folder: 'AFFICHES/',
-      files: ['affiche-7.jpg', 'affiche-8.jpg', 'affiche-9.jpg', 'affiche-10.jpg'],
-    },
-  ];
+/* ═══════════ TEXTES FR / EN ═══════════ */
+const T={
+ fr:{nav_work:'Réalisations',nav_about:'Qui suis-je',nav_contact:'Contact',
+  hero:'Étudiant en DNMADE Graphisme à Rennes. Affiche, identité, édition et photographie.',
+  all:'Toutes les réalisations',about_t:'Qui suis-je',
+  about_p:"Je suis étudiant en 2ème année de DNMADE Graphisme. J'aime toucher à tout : identité visuelle, affiche, édition, web. La photographie est mon terrain d'expérimentation libre, en dehors du cadre scolaire.",
+  f_school:'Formation',f_school_v:'DNMADE Graphisme, 2ème année',f_place:'Localisation',f_tools:'Outils',cv:'Télécharger mon CV',
+  contact_p:"Un projet, une question, un stage ? Écrivez-moi.",foot:'Rennes, France · Disponible pour un stage',
+  back:'Retour aux réalisations',next:'Projet suivant',
+  all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie'},
+ en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',
+  hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial and photography.',
+  all:'See all work',about_t:'About',
+  about_p:"I'm a second-year graphic design student. I like to try everything: visual identity, posters, editorial, web. Photography is my free playground outside of school projects.",
+  f_school:'Education',f_school_v:'DNMADE Graphic Design, year 2',f_place:'Based in',f_tools:'Tools',cv:'Download my CV',
+  contact_p:"A project, a question, an internship? Get in touch.",foot:'Rennes, France · Open to internships',
+  back:'Back to work',next:'Next project',
+  all_f:'All',affiche:'Poster',identite:'Identity',edition:'Editorial',photo:'Photography'}
+};
 
-  function renderAffichesSeries() {
-    const container = document.getElementById('affiches-series');
-    if (!container) return;
-    container.innerHTML = affichesSeries.map(({ title, folder, files }) => `
-      <div class="series-block">
-        <div class="series-title">${title}</div>
-        ${files.length > 3 ? '<div class="series-hint">Glisse pour voir toute la série <span>→</span></div>' : ''}
-        <div class="series-viewport">
-          <div class="series-row">
-            ${files.map((file) => `
-              <div class="photo-card fit-contain">
-                <div class="photo-bg" style="background-image:url('${folder}${file}')"></div>
-              </div>
-            `).join('')}
-          </div>
-          ${files.length > 3 ? `
-            <div class="series-fade"></div>
-            <button type="button" class="series-nav series-nav-prev is-hidden" aria-label="Précédent">‹</button>
-            <button type="button" class="series-nav series-nav-next" aria-label="Suivant">›</button>
-          ` : ''}
-        </div>
-      </div>
-    `).join('');
-  }
-  renderAffichesSeries();
+/* ═══════════ PROJETS ═══════════
+   Pour ajouter un projet : copie un bloc, change le titre, le dossier et la liste d'images.
+   home:true = le projet apparaît sur l'accueil. L'ordre de la liste = l'ordre d'affichage. */
+const rng=(p,e,a,b)=>Array.from({length:b-a+1},(_,i)=>p+(a+i)+e);
+const P=[
+ {id:'written-on-skin',type:'affiche',title:'Opéra – Written on Skin',home:true,folder:'AFFICHES/',files:['affiche-3.jpg','affiche-4.jpg','affiche-5.jpg','affiche-6.jpg'],
+  fr:"Série d'affiches pour l'opéra Written on Skin.",en:'A series of posters for the opera Written on Skin.'},
+ {id:'artists-posters',type:'affiche',title:'Artists Posters',home:true,folder:'AFFICHES/',files:['zola.jpg','ninho.jpg','gazo.jpg','wallace.jpg','timar.jpg'],
+  fr:"Une série d'affiches dédiée à des artistes.",en:'A poster series dedicated to music artists.'},
+ {id:'bout-du-monde',type:'affiche',title:'Festival Bout du monde',folder:'AFFICHES/',files:['affiche-7.jpg','affiche-8.jpg','affiche-9.jpg','affiche-10.jpg'],
+  fr:'Affiches pour le festival Bout du monde.',en:'Posters for the Bout du monde festival.'},
+ {id:'affiches',type:'affiche',title:'Affiches indépendantes',folder:'AFFICHES/',files:['affiche-1.jpeg','affiche-2.jpeg'],
+  fr:'Affiches réalisées hors commande.',en:'Self-initiated posters.'},
+ {id:'edulab',type:'identite',title:'Edulab',folder:'LOGOS/',files:['edulab.jpg'],
+  fr:"Création d'un logo.",en:'Logo design.'},
+ {id:'editions',type:'edition',title:'Éditions',home:true,folder:'EDITIONS/',files:rng('edition-','.jpeg',1,4),
+  fr:"Travaux d'édition et de mise en page.",en:'Editorial and layout work.'},
+ {id:'voyages',type:'photo',title:'Voyages',home:true,folder:'VOYAGE/',files:rng('voyages-','.jpeg',1,8),
+  fr:'Photographies de voyage.',en:'Travel photography.'},
+ {id:'portraits',type:'photo',title:'Portraits',folder:'PORTRAIT/',files:['portrait-1.jpeg','portrait-2.jpeg','portrait-4.jpeg','portrait-5.jpeg'],
+  fr:'Une série de portraits.',en:'A series of portraits.'},
+ {id:'montagnes',type:'photo',title:'Montagnes',folder:'MONTAGNE/',files:rng('montagne-','.jpeg',1,4),
+  fr:'Photographies de montagne.',en:'Mountain photography.'},
+ {id:'animaux',type:'photo',title:'Animaux',folder:'ANIMAUX/',files:rng('animaux','.jpg',1,17),
+  fr:'Photographies animalières.',en:'Wildlife photography.'},
+ {id:'rue',type:'photo',title:'Rues',folder:'RUE/',files:['rue-1.jpeg','rue-3.jpeg'],
+  fr:'Photographies de rue.',en:'Street photography.'},
+ {id:'sports',type:'photo',title:'Sports',folder:'SPORT/',files:['sports-1.jpeg','sports-2.jpeg'],
+  fr:'Photographies de sport.',en:'Sports photography.'}
+];
 
-  const seriesNavUpdaters = [];
+/* ═══════════ LOGIQUE ═══════════ */
+const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
+let lang='fr', filter='all';
+try{lang=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'fr')}catch(e){}
+const t=k=>T[lang][k];
+const img=(p,f,alt)=>`<img src="${p.folder}${f}" alt="${alt||p.title}" loading="lazy" onerror="this.style.minHeight='200px'">`;
 
-  document.querySelectorAll('.series-viewport').forEach((viewport) => {
-    const row = viewport.querySelector('.series-row');
-    const fade = viewport.querySelector('.series-fade');
-    const prevBtn = viewport.querySelector('.series-nav-prev');
-    const nextBtn = viewport.querySelector('.series-nav-next');
-    if (!row) return;
+/* gros mot d'accueil, lettre par lettre */
+$('#big').innerHTML='Portfolio'.split('').map(c=>`<span aria-hidden="true">${c}</span>`).join('');
+$$('#big span').forEach((s,i)=>setTimeout(()=>s.classList.add('done'),1400+i*50));
 
-    const updateNav = () => {
-      const atEnd = row.scrollLeft + row.clientWidth >= row.scrollWidth - 4;
-      const atStart = row.scrollLeft <= 4;
-      if (fade) fade.style.opacity = atEnd ? '0' : '1';
-      if (prevBtn) prevBtn.classList.toggle('is-hidden', atStart);
-      if (nextBtn) nextBtn.classList.toggle('is-hidden', atEnd);
-    };
-    row.addEventListener('scroll', updateNav, { passive: true });
-    updateNav();
-    seriesNavUpdaters.push(updateNav);
+function renderStatic(){
+  document.documentElement.lang=lang;
+  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
+}
+function renderHome(){
+  $('#feats').innerHTML=P.filter(p=>p.home).map(p=>`
+    <a class="feat" href="#projet/${p.id}">
+      <div class="feat-img">${img(p,p.files[0])}</div>
+      <div class="feat-txt"><h2>${p.title}</h2><p class="serif">${p[lang]}</p><span class="tilt">${lang==='fr'?'Voir le projet':'View project'}</span></div>
+    </a>`).join('');
+}
+function renderWork(){
+  const types=['all','affiche','identite','edition','photo'];
+  $('#filters').innerHTML=types.map(k=>`<button class="tilt${k===filter?' cur':''}" data-f="${k}">${t(k==='all'?'all_f':k)}</button>`).join('');
+  $('#grid').innerHTML=P.filter(p=>filter==='all'||p.type===filter).map(p=>`
+    <a class="card" href="#projet/${p.id}"><div class="card-img">${img(p,p.files[0])}</div>
+    <div class="card-t"><span>${p.title}</span><em>${t(p.type)}</em></div></a>`).join('');
+}
+function renderProject(id){
+  const i=P.findIndex(p=>p.id===id); if(i<0) return location.hash='realisations';
+  const p=P[i], n=P[(i+1)%P.length];
+  $('#project').innerHTML=`
+    <a href="#realisations" class="back tilt">${t('back')}</a>
+    <div class="p-head"><h1>${p.title}</h1><div><small>${t(p.type)}</small><p class="serif">${p[lang]}</p></div></div>
+    <div class="shots">${p.files.map(f=>img(p,f)).join('')}</div>
+    <a class="next" href="#projet/${n.id}"><span>${t('next')}</span><b>${n.title}</b></a>`;
+}
 
-    const scrollByCards = (direction) => {
-      const card = row.querySelector('.photo-card');
-      const step = card ? card.getBoundingClientRect().width + 10 : row.clientWidth * 0.8;
-      row.scrollBy({ left: direction * step * 2, behavior: 'smooth' });
-    };
-    if (prevBtn) prevBtn.addEventListener('click', () => scrollByCards(-1));
-    if (nextBtn) nextBtn.addEventListener('click', () => scrollByCards(1));
-  });
+/* routeur par hash */
+function route(){
+  const h=(location.hash||'#home').slice(1), [page,arg]=h.split('/');
+  const map={home:'home',realisations:'work',projet:'project',apropos:'about',contact:'contact'};
+  const v=map[page]||'home';
+  $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
+  $$('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===page||(page==='projet'&&a.dataset.nav==='realisations')));
+  if(v==='project') renderProject(arg);
+  window.scrollTo(0,0);
+}
+function setLang(l){
+  lang=l; try{localStorage.setItem('lang',l)}catch(e){}
+  renderStatic(); renderHome(); renderWork(); route();
+}
 
-  window.addEventListener('resize', () => seriesNavUpdaters.forEach((update) => update()));
+document.addEventListener('click',e=>{
+  const b=e.target.closest('[data-l]'); if(b) setLang(b.dataset.l);
+  const f=e.target.closest('[data-f]'); if(f){filter=f.dataset.f;renderWork()}
+  const im=e.target.closest('.shots img'); if(im){$('#lbi').src=im.src;$('#lb').classList.add('on')}
+  if(e.target.closest('#lb')) $('#lb').classList.remove('on');
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
+window.addEventListener('hashchange',route);
 
-  /* ── Le logo ramène toujours à l'accueil (même si le hash ne change pas) ── */
-  document.getElementById('siteLogo').addEventListener('click', (e) => {
-    e.preventDefault();
-    if (window.location.hash === '#home' || window.location.hash === '') {
-      showView('home');
-      window.scrollTo({ top: 0, behavior: 'smooth' });
-    } else {
-      window.location.hash = 'home';
-    }
-  });
-
-  const gallery = {
-    'grid-affiches-independantes': { folder: 'AFFICHES/',              mode: 'contain', files: ['affiche-1.jpeg', 'affiche-2.jpeg'] },
-    'grid-logos':           { folder: 'LOGOS/',                        mode: 'contain', files: ['edulab.jpg'] },
-    'grid-webs':            { folder: 'WEBS/',                         mode: 'contain', files: [] },
-    'grid-editions':        { folder: 'EDITIONS/',                     mode: 'contain', files: ['edition-1.jpeg', 'edition-2.jpeg', 'edition-3.jpeg', 'edition-4.jpeg'] },
-    'grid-photo-rue':       { folder: 'RUE/',            mode: 'cover',   files: ['rue-1.jpeg', 'rue-3.jpeg'] },
-    'grid-photo-animaux':   { folder: 'ANIMAUX/',        mode: 'cover',   files: ['animaux1.jpg', 'animaux2.jpg', 'animaux3.jpg', 'animaux4.jpg', 'animaux5.jpg', 'animaux6.jpg', 'animaux7.jpg', 'animaux8.jpg', 'animaux9.jpg', 'animaux10.jpg', 'animaux11.jpg', 'animaux12.jpg', 'animaux13.jpg', 'animaux14.jpg', 'animaux15.jpg', 'animaux16.jpg', 'animaux17.jpg'] },
-    'grid-photo-sport':     { folder: 'SPORT/',          mode: 'cover',   files: ['sports-1.jpeg', 'sports-2.jpeg'] },
-    'grid-photo-festivals': { folder: 'FESTIVALS/',      mode: 'cover',   files: [] },
-    'grid-photo-portraits': { folder: 'PORTRAIT/',       mode: 'cover',   files: ['portrait-1.jpeg', 'portrait-2.jpeg', 'portrait-4.jpeg', 'portrait-5.jpeg'] },
-    'grid-photo-montagne':  { folder: 'MONTAGNE/',       mode: 'cover',   files: ['montagne-1.jpeg', 'montagne-2.jpeg', 'montagne-3.jpeg', 'montagne-4.jpeg'] },
-    'grid-photo-voyage':    { folder: 'VOYAGE/',         mode: 'cover',   files: ['voyages-1.jpeg', 'voyages-2.jpeg', 'voyages-3.jpeg', 'voyages-4.jpeg', 'voyages-5.jpeg', 'voyages-6.jpeg', 'voyages-7.jpeg', 'voyages-8.jpeg'] },
-  };
-
-  function renderGalleries() {
-    Object.entries(gallery).forEach(([gridId, { folder, files, mode }]) => {
-      const grid = document.getElementById(gridId);
-      if (!grid) return;
-      grid.innerHTML = files.map((file, i) => `
-        <div class="photo-card${mode === 'contain' ? ' fit-contain' : ''}">
-          <div class="photo-bg" style="background-image:url('${folder}${file}')"></div>
-          <div class="photo-overlay"><div class="photo-meta"><div class="photo-num">${String(i + 1).padStart(3, '0')}</div></div></div>
-        </div>
-      `).join('');
-    });
-  }
-  renderGalleries();
-
-  /* ── La barre de catégories se cache en descendant, réapparaît en remontant ── */
-  const catNavBars = document.querySelectorAll('.cat-nav');
-  let lastScrollY = window.scrollY;
-  let catNavHidden = false;
-
-  function handleNavScroll() {
-    const currentY = window.scrollY;
-    const delta = currentY - lastScrollY;
-
-    if (currentY < 120) {
-      catNavBars.forEach((bar) => bar.classList.remove('nav-hidden'));
-      catNavHidden = false;
-    } else if (delta > 6 && !catNavHidden) {
-      catNavBars.forEach((bar) => bar.classList.add('nav-hidden'));
-      catNavHidden = true;
-    } else if (delta < -6 && catNavHidden) {
-      catNavBars.forEach((bar) => bar.classList.remove('nav-hidden'));
-      catNavHidden = false;
-    }
-    lastScrollY = currentY;
-  }
-  window.addEventListener('scroll', () => requestAnimationFrame(handleNavScroll), { passive: true });
-
-  /* ── Lightbox : agrandir une image au clic ── */
-  const lightbox = document.getElementById('lightbox');
-  const lightboxImg = document.getElementById('lightboxImg');
-
-  function openLightbox(src) {
-    lightboxImg.src = src;
-    lightbox.classList.add('active');
-  }
-  function closeLightbox() {
-    lightbox.classList.remove('active');
-    lightboxImg.src = '';
-    lightboxImg.style.transform = '';
-    lightboxImg.classList.remove('dragging');
-  }
-
-  document.addEventListener('click', (e) => {
-    const card = e.target.closest('.photo-card');
-    if (card) {
-      const bg = card.querySelector('.photo-bg');
-      const url = bg.style.backgroundImage.slice(5, -2); // retire url(" ... ")
-      openLightbox(url);
-    }
-  });
-  document.getElementById('lightboxClose').addEventListener('click', closeLightbox);
-  lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLightbox(); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
-
-  /* ── Effet 3D : bascule l'image selon la position de la souris pendant le clic maintenu ── */
-  let tilting = false;
-
-  function applyTilt(clientX, clientY) {
-    const rect = lightboxImg.getBoundingClientRect();
-    const cx = rect.left + rect.width / 2;
-    const cy = rect.top + rect.height / 2;
-    const dx = (clientX - cx) / (rect.width / 2);
-    const dy = (clientY - cy) / (rect.height / 2);
-    const maxTilt = 16;
-    const rotateY = Math.max(-1, Math.min(1, dx)) * maxTilt;
-    const rotateX = Math.max(-1, Math.min(1, dy)) * -maxTilt;
-    lightboxImg.style.transform = `perspective(1200px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale(1.04)`;
-  }
-  function startTilt() {
-    tilting = true;
-    lightboxImg.classList.add('dragging');
-  }
-  function endTilt() {
-    if (!tilting) return;
-    tilting = false;
-    lightboxImg.classList.remove('dragging');
-    lightboxImg.style.transform = '';
-  }
-
-  lightboxImg.addEventListener('mousedown', (e) => { e.preventDefault(); startTilt(); });
-  window.addEventListener('mousemove', (e) => { if (tilting) applyTilt(e.clientX, e.clientY); });
-  window.addEventListener('mouseup', endTilt);
-
-  lightboxImg.addEventListener('touchstart', (e) => { startTilt(); }, { passive: true });
-  lightboxImg.addEventListener('touchmove', (e) => {
-    if (tilting && e.touches[0]) applyTilt(e.touches[0].clientX, e.touches[0].clientY);
-  }, { passive: true });
-  lightboxImg.addEventListener('touchend', endTilt);
-
-  /* ── Dissuasion : désactive le clic droit "Enregistrer l'image" sur les photos ── */
-  document.addEventListener('contextmenu', (e) => {
-    if (e.target.closest('.photo-card') || e.target === lightboxImg) e.preventDefault();
-  });
-  lightboxImg.addEventListener('dragstart', (e) => e.preventDefault());
-
-  /* ── Burger ── */
-  document.getElementById('burgerBtn').addEventListener('click', () =>
-    document.body.classList.toggle('menu-open')
-  );
-  document.querySelectorAll('.menu-link').forEach(a =>
-    a.addEventListener('click', () => document.body.classList.remove('menu-open'))
-  );
-
-  /* ── Routeur : gère quelle "page" afficher selon le hash de l'URL ── */
-  const galleryCategoryIds = ['affiches','logo','web','editions'];
-  const photoSubcatIds = ['photo-rue','photo-animaux','photo-sport','photo-festivals','photo-portraits','photo-montagne','photo-voyage'];
-
-  function showView(view) {
-    document.getElementById('view-home').classList.toggle('active', view === 'home');
-    document.getElementById('view-gallery').classList.toggle('active', view === 'gallery');
-    document.getElementById('view-photographie').classList.toggle('active', view === 'photographie');
-    if (view === 'gallery') {
-      requestAnimationFrame(() => seriesNavUpdaters.forEach((update) => update()));
-    }
-  }
-
-  const homeSectionIds = ['apropos', 'contact'];
-
-  function router() {
-    const hash = window.location.hash.replace('#', '') || 'home';
-
-    if (hash === 'home') {
-      showView('home');
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
-    if (homeSectionIds.includes(hash)) {
-      showView('home');
-      requestAnimationFrame(() => {
-        const el = document.getElementById(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      return;
-    }
-
-    // Photographies (page à part) : la catégorie elle-même ou une de ses sous-catégories
-    if (hash === 'photographies' || photoSubcatIds.includes(hash)) {
-      showView('photographie');
-      if (hash === 'photographies') {
-        window.scrollTo({ top: 0 });
-        return;
-      }
-      requestAnimationFrame(() => {
-        const el = document.getElementById(hash);
-        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-      });
-      return;
-    }
-
-    // 'gallery' ou une catégorie de réalisations => on affiche la vue galerie
-    showView('gallery');
-
-    if (hash === 'gallery') {
-      window.scrollTo({ top: 0 });
-      return;
-    }
-
-    requestAnimationFrame(() => {
-      const el = document.getElementById(hash);
-      if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    });
-  }
-
-  window.addEventListener('hashchange', router);
-  window.addEventListener('DOMContentLoaded', router);
-
-  /* ── Onglet actif au scroll (les deux pages partagent le même mécanisme) ── */
-  const catTabs = document.querySelectorAll('.cat-tab[data-target]');
-  const catObserver = new IntersectionObserver(entries => {
-    entries.forEach(e => {
-      if (e.isIntersecting)
-        catTabs.forEach(t => t.classList.toggle('active', t.dataset.target === e.target.id));
-    });
-  }, { rootMargin: '-30% 0px -60% 0px' });
-  [...galleryCategoryIds, ...photoSubcatIds].forEach(id => {
-    const el = document.getElementById(id);
-    if (el) catObserver.observe(el);
-  });
+renderStatic(); renderHome(); renderWork(); route();
 </script>
-
 </body>
 </html>
