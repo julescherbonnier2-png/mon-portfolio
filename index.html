@@ -80,7 +80,11 @@ nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 .p-head h1{font-weight:800;font-size:clamp(44px,8vw,140px);line-height:.88;letter-spacing:-.05em}
 .p-head .txt{max-width:44ch}.p-head small{display:block;margin-bottom:14px;color:var(--mute);font-size:15px}
 .shots{columns:2;column-gap:6px}
-.shots img{width:100%;margin-bottom:6px;background:var(--soft);cursor:pointer;break-inside:avoid;transition:opacity .25s}
+.shot{position:relative;margin:0 0 6px;overflow:hidden;break-inside:avoid;background:var(--soft);cursor:pointer}
+.shot img{width:100%;transition:transform .7s cubic-bezier(.2,.8,.2,1)}
+.shot:hover img{transform:scale(1.035)}
+.shot::after{content:'+';position:absolute;right:14px;bottom:14px;width:44px;height:44px;border-radius:50%;background:var(--hot);color:#fff;display:grid;place-items:center;font:500 28px/1 'Inter',sans-serif;opacity:0;transform:scale(.5) rotate(-90deg);transition:opacity .25s,transform .45s cubic-bezier(.3,1.6,.5,1)}
+.shot:hover::after{opacity:1;transform:none}
 
 .next{display:block;margin-top:12vh;padding-top:3vh;border-top:2px solid var(--ink)}
 .next span{display:block;font-size:15px;color:var(--mute)}
@@ -104,7 +108,11 @@ footer{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px 40px;p
 footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
 .lb{position:fixed;inset:0;z-index:100;background:rgba(7,25,60,.96);display:none;align-items:center;justify-content:center;padding:30px;cursor:pointer}
-.lb.on{display:flex}.lb img{max-height:92vh;object-fit:contain}
+.lb.on{display:flex}
+.lb img{max-width:90vw;max-height:90vh;object-fit:contain;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.4);cursor:grab;user-select:none;-webkit-user-drag:none;transition:transform .25s ease-out,box-shadow .25s ease-out}
+.lb img.drag{cursor:grabbing;transition:box-shadow .25s ease-out;box-shadow:0 30px 80px rgba(0,0,0,.55)}
+.lbx{position:fixed;top:20px;right:30px;font-size:44px;line-height:1;color:#fff;transition:color .2s,transform .35s cubic-bezier(.3,1.6,.5,1)}
+.lbx:hover{color:var(--hot);transform:rotate(90deg)}
 
 @media(max-width:800px){
  nav{gap:14px;font-size:14px}.logo{font-size:15px}.av{width:44px}
@@ -114,9 +122,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
  .shots{columns:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.intro{height:100vh}#feats{margin-top:0}}
-.tip{position:fixed;left:0;top:0;z-index:200;pointer-events:none;background:var(--hot);color:#fff;font:600 14px 'Inter',sans-serif;padding:7px 14px;border-radius:99px;white-space:nowrap;opacity:0;transition:opacity .2s}
-.tip.on{opacity:1}
-.down{position:absolute;left:calc(50% - 28px);bottom:26px;width:56px;height:56px;border-radius:50%;background:var(--ink);border:3px solid #fff;display:grid;place-items:center;pointer-events:auto;cursor:pointer;z-index:4;transition:background .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
+.down{position:absolute;left:calc(50% - 24px);bottom:24px;width:48px;height:48px;opacity:0;border-radius:50%;background:var(--ink);border:3px solid #fff;display:grid;place-items:center;pointer-events:auto;cursor:pointer;z-index:4;transition:opacity .8s,background .2s,scale .3s cubic-bezier(.3,1.6,.5,1)}
 .down svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite}
 .down:hover{background:var(--hot);scale:1.12}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
@@ -188,8 +194,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
   <span><a href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a> &nbsp; <a href="tel:+33618071867">06 18 07 18 67</a> &nbsp; <a href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 
-<div class="tip" id="tip"></div>
-<div class="lb" id="lb"><img id="lbi" alt=""></div>
+<div class="lb" id="lb"><button class="lbx" type="button">×</button><img id="lbi" alt=""></div>
 
 <script>
 /* ═══════════ TEXTES FR / EN ═══════════ */
@@ -275,6 +280,7 @@ function fit(){
 }
 /* au défilement : le mot rétrécit un peu, puis fonce vers l'écran et laisse place au projet derrière */
 const reduce=matchMedia('(prefers-reduced-motion:reduce)').matches;
+let arrowReady=false;
 function onScroll(){
   if(reduce||!$('#v-home').classList.contains('on'))return;
   const p=Math.min(Math.max(scrollY/innerHeight,0),1),b=$('#big');
@@ -284,11 +290,12 @@ function onScroll(){
   b.style.visibility=p>.78?'hidden':'visible';
   b.style.pointerEvents=p<.2?'auto':'none';
   $('.stick .txt').style.opacity=Math.max(0,1-p*3);
-  $('#down').style.opacity=Math.max(0,1-p*4);
-  $('#down').style.pointerEvents=p<.15?'auto':'none';
+  $('#down').style.opacity=arrowReady?Math.max(0,1-p*4):0;
+  $('#down').style.pointerEvents=p<.15&&arrowReady?'auto':'none';
 }
 $('#down').addEventListener('click',()=>scrollTo({top:innerHeight,behavior:'smooth'}));
 addEventListener('scroll',onScroll,{passive:true});
+setTimeout(()=>{arrowReady=true;if(reduce)$('#down').style.opacity=1;else onScroll()},3200);
 addEventListener('resize',()=>{fit();onScroll();if(mob()!==lastMob){lastMob=mob();renderWork()}});
 document.fonts.ready.then(fit);
 
@@ -297,6 +304,7 @@ function renderStatic(){
   $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('#down').setAttribute('aria-label',t('scroll'));
+  $('.lbx').setAttribute('aria-label',t('close'));
 }
 function renderHome(){
   $('#feats').innerHTML=P.filter(p=>p.home).sort((a,b)=>a.home-b.home).map(p=>`
@@ -322,7 +330,7 @@ function renderProject(id){
   $('#project').innerHTML=`
     <a href="#realisations" class="back tilt">${t('back')}</a>
     <div class="p-head"><h1>${nm(p)}</h1><div><small>${t(p.type)}</small><p class="txt">${p[lang]}</p></div></div>
-    <div class="shots">${p.files.map(f=>img(p,f)).join('')}</div>
+    <div class="shots">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
     <a class="next" href="#projet/${n.id}"><span>${t('next')}</span><b>${nm(n)}</b></a>`;
 }
 
@@ -345,21 +353,27 @@ function setLang(l){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-l]'); if(b) setLang(b.dataset.l);
   const f=e.target.closest('[data-f]'); if(f){filter=f.dataset.f;renderWork()}
-  const im=e.target.closest('.shots img'); if(im){$('#lbi').src=im.src;$('#lb').classList.add('on')}
-  if(e.target.closest('#lb')) $('#lb').classList.remove('on');
+  const sh=e.target.closest('.shot'); if(sh){$('#lbi').src=sh.querySelector('img').src;$('#lb').classList.add('on')}
+  if(e.target.id==='lb'||e.target.closest('.lbx')) closeLb();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')$('#lb').classList.remove('on')});
-/* petite bulle qui suit le curseur sur les visuels cliquables */
-const tip=$('#tip');
-document.addEventListener('mousemove',e=>{
-  const lb=e.target.closest('#lb');
-  if(lb||e.target.closest('.shots img')){
-    tip.textContent=t(lb?'close':'enlarge');
-    tip.style.transform=`translate(${e.clientX+18}px,${e.clientY+18}px)`;
-    tip.classList.add('on');
-  }else tip.classList.remove('on');
-});
-document.addEventListener('mouseleave',()=>tip.classList.remove('on'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+
+/* effet 3D : en restant cliqué sur l'image agrandie, on l'incline en bougeant la souris */
+const lbi=$('#lbi'); let tilting=false;
+function closeLb(){$('#lb').classList.remove('on');endTilt()}
+function tilt(x,y){
+  const dx=(x-innerWidth/2)/(lbi.offsetWidth/2), dy=(y-innerHeight/2)/(lbi.offsetHeight/2), m=16, c=v=>Math.max(-1,Math.min(1,v));
+  lbi.style.transform=`perspective(1200px) rotateX(${c(dy)*-m}deg) rotateY(${c(dx)*m}deg) scale(1.04)`;
+}
+function startTilt(){tilting=true;lbi.classList.add('drag')}
+function endTilt(){tilting=false;lbi.classList.remove('drag');lbi.style.transform=''}
+lbi.addEventListener('mousedown',e=>{e.preventDefault();startTilt();tilt(e.clientX,e.clientY)});
+addEventListener('mousemove',e=>{if(tilting)tilt(e.clientX,e.clientY)});
+addEventListener('mouseup',endTilt);
+lbi.addEventListener('touchstart',e=>{startTilt();tilt(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+lbi.addEventListener('touchmove',e=>{if(tilting&&e.touches[0])tilt(e.touches[0].clientX,e.touches[0].clientY)},{passive:true});
+lbi.addEventListener('touchend',endTilt);
+lbi.addEventListener('dragstart',e=>e.preventDefault());
 window.addEventListener('hashchange',route);
 
 renderStatic(); renderHome(); renderWork(); route();
