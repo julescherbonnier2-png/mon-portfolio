@@ -90,6 +90,9 @@ nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 /* à propos / contact */
 .about{display:grid;grid-template-columns:1.4fr 1fr;gap:8vw;align-items:start}
 .about h1{margin-bottom:0}
+.me{width:min(100%,440px);aspect-ratio:4/5;object-fit:cover;margin-top:5vh;background:var(--soft)}
+.dl::before{content:'→';display:inline-block;margin-right:.55em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
+.dl:hover::before{transform:translateX(8px)}
 .facts{display:grid;gap:26px;padding-top:1.2em}
 .facts b{display:block;font-weight:600;font-size:15px;color:var(--mute);margin-bottom:4px}
 .facts p{font-size:20px}
@@ -149,13 +152,13 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
   <section class="view" id="v-about">
     <div class="page about">
-      <div><h1 data-i="about_t"></h1></div>
+      <div><h1 data-i="about_t"></h1><img class="me" src="photo-jules.jpg" alt="Jules Cherbonnier" onerror="this.remove()"></div>
       <div class="facts">
         <p class="txt" data-i="about_p"></p>
         <div><b data-i="f_school"></b><p data-i="f_school_v"></p></div>
         <div><b data-i="f_place"></b><p>Rennes, France</p></div>
         <div><b data-i="f_tools"></b><p>Adobe Creative Suite, Figma, VS Code</p></div>
-        <div style="display:grid;gap:12px;justify-items:start"><a href="CV_Jules_Cherbonnier.pdf" target="_blank" rel="noopener" class="tilt" data-i="cv"></a><a href="portfolio_Cherbonnier_Jules.pdf" target="_blank" rel="noopener" class="tilt" data-i="book"></a></div>
+        <div style="display:grid;gap:12px;justify-items:start"><a href="CV_Jules_Cherbonnier.pdf" target="_blank" rel="noopener" class="tilt dl" data-i="cv"></a><a href="portfolio_Cherbonnier_Jules.pdf" target="_blank" rel="noopener" class="tilt dl" data-i="book"></a></div>
       </div>
     </div>
   </section>
