@@ -4,7 +4,20 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jules Cherbonnier – Portfolio</title>
-<meta name="description" content="Portfolio de Jules Cherbonnier, étudiant en DNMADE Graphisme à Rennes.">
+<meta name="description" content="Portfolio de Jules Cherbonnier, étudiant en DNMADE Graphisme à Rennes : affiche, identité, édition, web, motion et photographie.">
+<meta name="theme-color" content="#07398A">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Jules Cherbonnier">
+<meta property="og:title" content="Jules Cherbonnier – Portfolio">
+<meta property="og:description" content="Étudiant en DNMADE Graphisme à Rennes. Affiche, identité, édition, web, motion et photographie.">
+<meta property="og:url" content="https://julescherbonnier2-png.github.io/mon-portfolio/">
+<meta property="og:image" content="https://julescherbonnier2-png.github.io/mon-portfolio/preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Inter:wght@400;500&display=swap" rel="stylesheet">
@@ -222,7 +235,7 @@ const T={
   about_p:"Je suis étudiant en 2ème année de DNMADE Graphisme. J'aime toucher à tout : identité visuelle, affiche, édition, web, motion. La photographie est mon terrain d'expérimentation libre, en dehors du cadre scolaire.",
   f_school:'Formation',f_school_v:'DNMADE Graphisme, 2ème année',f_place:'Localisation',f_tools:'Outils',cv:'Télécharger mon CV',book:'Télécharger mon portfolio (PDF)',
   contact_p:"Un projet, une question, un stage ? Écrivez-moi.",foot:'Rennes, France · Disponible pour un stage',
-  back:'Retour aux réalisations',enlarge:'Agrandir',close:'Fermer',prev:'Photo précédente',nextph:'Photo suivante',scroll:'Faire défiler',next:'Projet suivant',
+  back:'Retour aux réalisations',title_home:'Jules Cherbonnier – Portfolio, design graphique à Rennes',enlarge:'Agrandir',close:'Fermer',prev:'Photo précédente',nextph:'Photo suivante',scroll:'Faire défiler',next:'Projet suivant',
   all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie'},
  en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',
   hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial, web, motion and photography.',
@@ -230,7 +243,7 @@ const T={
   about_p:"I'm a second-year graphic design student. I like to try everything: visual identity, posters, editorial, web, motion. Photography is my free playground outside of school projects.",
   f_school:'Education',f_school_v:'DNMADE Graphic Design, year 2',f_place:'Based in',f_tools:'Tools',cv:'Download my CV',book:'Download my portfolio (PDF)',
   contact_p:"A project, a question, an internship? Get in touch.",foot:'Rennes, France · Open to internships',
-  back:'Back to work',enlarge:'Enlarge',close:'Close',prev:'Previous photo',nextph:'Next photo',scroll:'Scroll down',next:'Next project',
+  back:'Back to work',title_home:'Jules Cherbonnier – Portfolio, graphic design in Rennes, France',enlarge:'Enlarge',close:'Close',prev:'Previous photo',nextph:'Next photo',scroll:'Scroll down',next:'Next project',
   all_f:'All',affiche:'Poster',identite:'Identity',edition:'Editorial',photo:'Photography'}
 };
 
@@ -239,18 +252,18 @@ const T={
    home:1, 2, 3… = le projet apparaît sur l'accueil, dans cet ordre. L'ordre de la liste = l'ordre d'affichage. */
 const rng=(p,e,a,b)=>Array.from({length:b-a+1},(_,i)=>p+(a+i)+e);
 const P=[
- {id:'written-on-skin',type:'affiche',title:'Opéra – Written on Skin',te:'Opera – Written on Skin',folder:'AFFICHES/',files:['affiche-3.jpg','affiche-4.jpg','affiche-5.jpg','affiche-6.jpg'],
-  fr:"Série d'affiches pour l'opéra Written on Skin.",en:'A series of posters for the opera Written on Skin.'},
+ {id:'written-on-skin',type:'affiche',title:'Tous à l’Opéra\u00A0!',te:'Tous à l’Opéra\u00A0!',y:'2025',tools:'InDesign',folder:'AFFICHES/',files:['affiche-3.jpg','affiche-4.jpg','affiche-5.jpg','affiche-6.jpg'],
+  fr:'Série d’affiches fictive pour l’initiative «\u00A0Tous à l’Opéra\u00A0!\u00A0» de la Réunion des Opéras de France, autour de l’opéra Written on Skin. Plume, couronne, tréteau de peintre : des dessins faits à la main, puis composés en affiches pour un public néophyte.',en:'A fictional poster series for “Tous à l’Opéra!”, an initiative of the Réunion des Opéras de France, built around the opera Written on Skin. A feather, a crown, a painter’s easel: hand-drawn motifs, scanned and composed into posters for opera newcomers.'},
  {id:'artists-posters',type:'affiche',title:'Artists Posters',folder:'AFFICHES/',files:['zola.jpg','ninho.jpg','gazo.jpg','wallace.jpg','timar.jpg'],
   fr:"Une série d'affiches dédiée à des artistes.",en:'A poster series dedicated to music artists.'},
- {id:'bout-du-monde',type:'affiche',title:'Festival Bout du monde',te:'Bout du monde Festival',home:1,folder:'AFFICHES/',files:['affiche-7.jpg','affiche-8.jpg','affiche-9.jpg','affiche-10.jpg'],
-  fr:'Affiches pour le festival Bout du monde.',en:'Posters for the Bout du monde festival.'},
+ {id:'bout-du-monde',type:'affiche',title:'Festival Bout du monde',te:'Bout du monde Festival',home:1,y:'2026',tools:'Photoshop, InDesign',folder:'AFFICHES/',files:['affiche-7.jpg','affiche-8.jpg','affiche-9.jpg','affiche-10.jpg'],
+  fr:'Refonte fictive de l’identité visuelle du Festival du Bout du Monde (édition 2027), pour l’association Quai Ouest Musiques. Une rupture avec l’esthétique illustrative actuelle, autour de l’évasion et du métissage : images retravaillées sur Photoshop, mise en page volontairement sobre.',en:'A fictional redesign of the visual identity of the Festival du Bout du Monde (2027 edition), for the association Quai Ouest Musiques. A break from the current illustrative look, built on escape and the mix of musical styles: reworked images in Photoshop, a deliberately restrained layout.'},
  {id:'affiches',type:'affiche',title:'Affiches indépendantes',te:'Independent posters',folder:'AFFICHES/',files:['affiche-1.jpeg','affiche-2.jpeg'],
   fr:'Affiches réalisées hors commande.',en:'Self-initiated posters.'},
- {id:'edulab',type:'identite',title:'Edulab',home:2,folder:'LOGOS/',files:['edulab.jpg'],
-  fr:"Création d'un logo.",en:'Logo design.'},
- {id:'editions',type:'edition',title:'Éditions',te:'Editorial',home:3,folder:'EDITIONS/',files:rng('edition-','.jpeg',1,4),
-  fr:"Travaux d'édition et de mise en page.",en:'Editorial and layout work.'},
+ {id:'edulab',type:'identite',title:'Édulab Pasteur',te:'Édulab Pasteur',home:2,y:'2026',tools:'Illustrator',folder:'LOGOS/',files:['edulab.jpg'],
+  fr:'Refonte fictive du logo et de la charte graphique de l’Édulab Pasteur (Rennes), un lieu imaginé pour accueillir les enfants. Lettres construites à partir de modules de jeux de construction, chacun dans sa couleur, pour une identité joyeuse et ludique.',en:'A fictional redesign of the logo and brand guidelines for Édulab Pasteur (Rennes), imagined as a place for children. Letters built from construction-toy modules, each in its own colour, for a joyful and playful identity.'},
+ {id:'editions',type:'edition',title:'Éditions',te:'Editorial',home:3,y:'2025–2026',tools:'InDesign',folder:'EDITIONS/',files:rng('edition-','.jpeg',1,4),
+  fr:'Exercices de mise en page sous InDesign : un feuillet à partir de la série Homo detritus de Stéphan Gladieu (2025) et un livret à partir du livre Je ne suis pas l’autre de Céline Saby (2026). Les contenus servent de matière pour travailler la grille, le rythme et la relation image/texte.',en:'Layout exercises in InDesign: a leaflet based on Stéphan Gladieu’s series Homo detritus (2025) and a booklet based on Céline Saby’s book Je ne suis pas l’autre (2026). The content is raw material for working on grids, reading rhythm and the image/text relationship.'},
  {id:'voyages',type:'photo',title:'Voyages',te:'Travels',folder:'VOYAGE/',files:rng('voyages-','.jpeg',1,8),
   fr:'Photographies de voyage.',en:'Travel photography.'},
  {id:'portraits',type:'photo',title:'Portraits',folder:'PORTRAIT/',files:['portrait-1.jpeg','portrait-2.jpeg','portrait-4.jpeg','portrait-5.jpeg'],
@@ -348,12 +361,16 @@ function renderProject(id){
   const p=P[i], n=P[(i+1)%P.length];
   $('#project').innerHTML=`
     <a href="#realisations" class="back tilt">${nb(t('back'))}</a>
-    <div class="p-head"><h1>${nm(p)}</h1><div><small>${t(p.type)}</small><p class="txt">${nb(p[lang])}</p></div></div>
+    <div class="p-head"><h1>${nm(p)}</h1><div><small>${[t(p.type),p.y,p.tools].filter(Boolean).join(' · ')}</small><p class="txt">${nb(p[lang])}</p></div></div>
     <div class="shots">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
     <a class="next" href="#projet/${n.id}"><span>${nb(t('next'))}</span><b>${nm(n)}</b></a>`;
 }
 
 /* routeur par hash */
+function setTitle(v,p){
+  const n='Jules Cherbonnier';
+  document.title=v==='home'?t('title_home'):v==='project'&&p?`${lang==='en'&&p.te?p.te:p.title} – ${n}`:`${t({work:'nav_work',about:'nav_about',contact:'nav_contact'}[v])} – ${n}`;
+}
 function route(){
   const h=(location.hash||'#home').slice(1), [page,arg]=h.split('/');
   const map={home:'home',realisations:'work',projet:'project',apropos:'about',contact:'contact'};
@@ -361,6 +378,7 @@ function route(){
   $$('.view').forEach(e=>e.classList.toggle('on',e.id==='v-'+v));
   $$('[data-nav]').forEach(a=>a.classList.toggle('cur',a.dataset.nav===page||(page==='projet'&&a.dataset.nav==='realisations')));
   if(v==='project') renderProject(arg);
+  setTitle(v,P.find(x=>x.id===arg));
   window.scrollTo(0,0);
   if(v==='home'){fit();onScroll()}
 }
