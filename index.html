@@ -126,6 +126,16 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 .down svg{width:22px;height:22px;fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;animation:bob 1.6s ease-in-out infinite}
 .down:hover{background:var(--hot);scale:1.12}
 @keyframes bob{0%,100%{transform:translateY(-2px)}50%{transform:translateY(4px)}}
+.lbar{position:fixed;top:50%;width:56px;height:56px;margin-top:-28px;border-radius:50%;border:2px solid rgba(255,255,255,.7);display:grid;place-items:center;color:#fff;transition:background .2s,border-color .2s,transform .3s cubic-bezier(.3,1.6,.5,1)}
+.lbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.lbp{left:24px}.lbn{right:24px}
+.lbar:hover{background:var(--hot);border-color:var(--hot)}
+.lbp:hover{transform:translateX(-4px)}.lbn:hover{transform:translateX(4px)}
+.lbc{position:fixed;bottom:22px;left:0;right:0;text-align:center;color:#fff;font:500 14px 'Inter',sans-serif;letter-spacing:.08em;pointer-events:none}
+.lb.single .lbar,.lb.single .lbc{display:none}
+.lb img.in{animation:lbIn .35s ease-out}
+@keyframes lbIn{from{opacity:0;translate:var(--dx,0) 0}}
+@media(max-width:800px){.lbar{width:44px;height:44px;margin-top:-22px}.lbp{left:8px}.lbn{right:8px}}
 </style>
 </head>
 <body>
@@ -194,7 +204,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
   <span><a href="mailto:jules.cherbonnier.pro@gmail.com">jules.cherbonnier.pro@gmail.com</a> &nbsp; <a href="tel:+33618071867">06 18 07 18 67</a> &nbsp; <a href="https://www.instagram.com/jules._design/" target="_blank" rel="noopener">Instagram</a></span>
 </footer>
 
-<div class="lb" id="lb"><button class="lbx" type="button">×</button><img id="lbi" alt=""></div>
+<div class="lb" id="lb"><button class="lbx" type="button">×</button><button class="lbar lbp" type="button" aria-label="Précédent"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></button><img id="lbi" alt=""><button class="lbar lbn" type="button" aria-label="Suivant"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button><span class="lbc" id="lbc"></span></div>
 
 <script>
 /* ═══════════ TEXTES FR / EN ═══════════ */
@@ -205,7 +215,7 @@ const T={
   about_p:"Je suis étudiant en 2ème année de DNMADE Graphisme. J'aime toucher à tout : identité visuelle, affiche, édition, web. La photographie est mon terrain d'expérimentation libre, en dehors du cadre scolaire.",
   f_school:'Formation',f_school_v:'DNMADE Graphisme, 2ème année',f_place:'Localisation',f_tools:'Outils',cv:'Télécharger mon CV',book:'Télécharger mon portfolio (PDF)',
   contact_p:"Un projet, une question, un stage ? Écrivez-moi.",foot:'Rennes, France · Disponible pour un stage',
-  back:'Retour aux réalisations',enlarge:'Agrandir',close:'Fermer',scroll:'Faire défiler',next:'Projet suivant',
+  back:'Retour aux réalisations',enlarge:'Agrandir',close:'Fermer',prev:'Photo précédente',nextph:'Photo suivante',scroll:'Faire défiler',next:'Projet suivant',
   all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie'},
  en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',
   hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial and photography.',
@@ -213,7 +223,7 @@ const T={
   about_p:"I'm a second-year graphic design student. I like to try everything: visual identity, posters, editorial, web. Photography is my free playground outside of school projects.",
   f_school:'Education',f_school_v:'DNMADE Graphic Design, year 2',f_place:'Based in',f_tools:'Tools',cv:'Download my CV',book:'Download my portfolio (PDF)',
   contact_p:"A project, a question, an internship? Get in touch.",foot:'Rennes, France · Open to internships',
-  back:'Back to work',enlarge:'Enlarge',close:'Close',scroll:'Scroll down',next:'Next project',
+  back:'Back to work',enlarge:'Enlarge',close:'Close',prev:'Previous photo',nextph:'Next photo',scroll:'Scroll down',next:'Next project',
   all_f:'All',affiche:'Poster',identite:'Identity',edition:'Editorial',photo:'Photography'}
 };
 
@@ -305,6 +315,7 @@ function renderStatic(){
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('#down').setAttribute('aria-label',t('scroll'));
   $('.lbx').setAttribute('aria-label',t('close'));
+  $('.lbp').setAttribute('aria-label',t('prev'));$('.lbn').setAttribute('aria-label',t('nextph'));
 }
 function renderHome(){
   $('#feats').innerHTML=P.filter(p=>p.home).sort((a,b)=>a.home-b.home).map(p=>`
@@ -353,13 +364,30 @@ function setLang(l){
 document.addEventListener('click',e=>{
   const b=e.target.closest('[data-l]'); if(b) setLang(b.dataset.l);
   const f=e.target.closest('[data-f]'); if(f){filter=f.dataset.f;renderWork()}
-  const sh=e.target.closest('.shot'); if(sh){$('#lbi').src=sh.querySelector('img').src;$('#lb').classList.add('on')}
+  const sh=e.target.closest('.shot'); if(sh) openLb(sh);
+  const ar=e.target.closest('.lbar'); if(ar) go(ar.classList.contains('lbn')?1:-1);
   if(e.target.id==='lb'||e.target.closest('.lbx')) closeLb();
 });
-document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeLb();
+  if($('#lb').classList.contains('on')){if(e.key==='ArrowRight')go(1);if(e.key==='ArrowLeft')go(-1)}
+});
 
 /* effet 3D : en restant cliqué sur l'image agrandie, on l'incline en bougeant la souris */
 const lbi=$('#lbi'); let tilting=false;
+/* navigation dans la série : flèches, clavier */
+let list=[],idx=0;
+function openLb(sh){
+  list=$$('.shots .shot img').map(i=>i.src); idx=Math.max(0,list.indexOf(sh.querySelector('img').src));
+  $('#lb').classList.toggle('single',list.length<2);
+  show(0); $('#lb').classList.add('on');
+}
+function show(d){
+  lbi.src=list[idx]; $('#lbc').textContent=`${idx+1} / ${list.length}`;
+  lbi.style.setProperty('--dx',d>0?'48px':d<0?'-48px':'0px');
+  lbi.classList.remove('in'); void lbi.offsetWidth; if(d)lbi.classList.add('in');
+}
+function go(d){if(list.length<2)return;idx=(idx+d+list.length)%list.length;endTilt();show(d)}
 function closeLb(){$('#lb').classList.remove('on');endTilt()}
 function tilt(x,y){
   const dx=(x-innerWidth/2)/(lbi.offsetWidth/2), dy=(y-innerHeight/2)/(lbi.offsetHeight/2), m=16, c=v=>Math.max(-1,Math.min(1,v));
