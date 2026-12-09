@@ -94,7 +94,11 @@ nav{display:flex;gap:clamp(16px,3vw,40px);align-items:center;font-size:16px}
 /* à propos / contact */
 .about{display:grid;grid-template-columns:1.4fr 1fr;gap:8vw;align-items:start}
 .about h1{margin-bottom:0}
-.me{display:block;width:min(100%,440px);height:auto;margin-top:5vh;background:none}
+.about-l{display:flex;flex-direction:column;justify-content:flex-end}
+.about h1{margin-bottom:3vh}
+.me{display:block;width:min(100%,440px);height:auto;background:none}
+.page.about{min-height:100svh;padding-bottom:0;align-items:end}
+.page.about .facts{padding-bottom:7vh}
 .dl::before{content:'→';display:inline-block;margin-right:.55em;transition:transform .3s cubic-bezier(.3,1.6,.5,1)}
 .dl:hover::before{transform:translateX(8px)}
 .facts{display:grid;gap:26px;padding-top:1.2em}
@@ -118,7 +122,8 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
  nav{gap:14px;font-size:14px}.logo{font-size:15px}.av{width:44px}
  .feat,.feat:nth-of-type(even){flex-direction:column;align-items:flex-start;gap:20px;padding:7vh var(--pad)}
  .feat-img{width:100%}.feat-txt{flex:none;width:100%}
- .p-head,.about{grid-template-columns:1fr}
+ .p-head{grid-template-columns:1fr}
+ .page.about{display:flex;flex-direction:column;gap:24px}.about-l{display:contents}.about h1{order:0;margin:0}.page.about .facts{order:1;padding-bottom:0}.me{order:2;margin-top:auto}
  .shots{columns:1}
 }
 @media(prefers-reduced-motion:reduce){*{animation-duration:.01s!important;transition-duration:.01s!important}.intro{height:100vh}#feats{margin-top:0}}
@@ -136,6 +141,8 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 .lb img.in{animation:lbIn .35s ease-out}
 @keyframes lbIn{from{opacity:0;translate:var(--dx,0) 0}}
 @media(max-width:800px){.lbar{width:44px;height:44px;margin-top:-22px}.lbp{left:8px}.lbn{right:8px}}
+.txt,.p-head .txt{text-wrap:pretty}
+h1,h2,.next b{text-wrap:balance}
 </style>
 </head>
 <body>
@@ -175,7 +182,7 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 
   <section class="view" id="v-about">
     <div class="page about">
-      <div><h1 data-i="about_t"></h1><img class="me" src="photo-jules.png" alt="Jules Cherbonnier" onerror="this.remove()"></div>
+      <div class="about-l"><h1 data-i="about_t"></h1><img class="me" src="photo-jules.png" alt="Jules Cherbonnier" onerror="this.remove()"></div>
       <div class="facts">
         <p class="txt" data-i="about_p"></p>
         <div><b data-i="f_school"></b><p data-i="f_school_v"></p></div>
@@ -210,17 +217,17 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 /* ═══════════ TEXTES FR / EN ═══════════ */
 const T={
  fr:{nav_work:'Réalisations',nav_about:'Qui suis-je',nav_contact:'Contact',
-  hero:'Étudiant en DNMADE Graphisme à Rennes. Affiche, identité, édition et photographie.',
+  hero:'Étudiant en DNMADE Graphisme à Rennes. Affiche, identité, édition, web, motion et photographie.',
   all:'Toutes les réalisations',about_t:'Qui suis-je',
-  about_p:"Je suis étudiant en 2ème année de DNMADE Graphisme. J'aime toucher à tout : identité visuelle, affiche, édition, web. La photographie est mon terrain d'expérimentation libre, en dehors du cadre scolaire.",
+  about_p:"Je suis étudiant en 2ème année de DNMADE Graphisme. J'aime toucher à tout : identité visuelle, affiche, édition, web, motion. La photographie est mon terrain d'expérimentation libre, en dehors du cadre scolaire.",
   f_school:'Formation',f_school_v:'DNMADE Graphisme, 2ème année',f_place:'Localisation',f_tools:'Outils',cv:'Télécharger mon CV',book:'Télécharger mon portfolio (PDF)',
   contact_p:"Un projet, une question, un stage ? Écrivez-moi.",foot:'Rennes, France · Disponible pour un stage',
   back:'Retour aux réalisations',enlarge:'Agrandir',close:'Fermer',prev:'Photo précédente',nextph:'Photo suivante',scroll:'Faire défiler',next:'Projet suivant',
   all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie'},
  en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',
-  hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial and photography.',
+  hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial, web, motion and photography.',
   all:'See all work',about_t:'About',
-  about_p:"I'm a second-year graphic design student. I like to try everything: visual identity, posters, editorial, web. Photography is my free playground outside of school projects.",
+  about_p:"I'm a second-year graphic design student. I like to try everything: visual identity, posters, editorial, web, motion. Photography is my free playground outside of school projects.",
   f_school:'Education',f_school_v:'DNMADE Graphic Design, year 2',f_place:'Based in',f_tools:'Tools',cv:'Download my CV',book:'Download my portfolio (PDF)',
   contact_p:"A project, a question, an internship? Get in touch.",foot:'Rennes, France · Open to internships',
   back:'Back to work',enlarge:'Enlarge',close:'Close',prev:'Previous photo',nextph:'Next photo',scroll:'Scroll down',next:'Next project',
@@ -263,7 +270,8 @@ const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 let lang='fr', filter='all';
 try{lang=localStorage.getItem('lang')||((navigator.language||'').startsWith('en')?'en':'fr')}catch(e){}
 const t=k=>T[lang][k];
-const nm=p=>lang==='en'&&p.te?p.te:p.title;
+const nb=x=>x.replace(/(?<=^|[\s(\u00A0])([A-Za-zÀ-ÿ'’]{1,3})\s+(?=\S)/g,'$1\u00A0');
+const nm=p=>nb(lang==='en'&&p.te?p.te:p.title);
 const img=(p,f,eager)=>`<img src="${p.folder}${f}" alt="${nm(p)}" ${eager?'':'loading="lazy"'} onload="rat(this)" onerror="this.style.minHeight='200px'">`;
 /* la boîte de l'accueil épouse le vrai format de l'image : rien n'est coupé */
 function rat(i){const b=i.closest('.feat-img');if(b)b.style.setProperty('--r',i.naturalWidth/i.naturalHeight)}
@@ -311,7 +319,7 @@ document.fonts.ready.then(fit);
 
 function renderStatic(){
   document.documentElement.lang=lang;
-  $$('[data-i]').forEach(e=>e.textContent=t(e.dataset.i));
+  $$('[data-i]').forEach(e=>e.textContent=nb(t(e.dataset.i)));
   $$('.lang button').forEach(b=>b.classList.toggle('on',b.dataset.l===lang));
   $('#down').setAttribute('aria-label',t('scroll'));
   $('.lbx').setAttribute('aria-label',t('close'));
@@ -321,7 +329,7 @@ function renderHome(){
   $('#feats').innerHTML=P.filter(p=>p.home).sort((a,b)=>a.home-b.home).map(p=>`
     <a class="feat" href="#projet/${p.id}">
       <div class="feat-img">${img(p,p.files[0],1)}</div>
-      <div class="feat-txt"><h2>${nm(p)}</h2><p class="txt">${p[lang]}</p><span class="tilt">${lang==='fr'?'Voir le projet':'View project'}</span></div>
+      <div class="feat-txt"><h2>${nm(p)}</h2><p class="txt">${nb(p[lang])}</p><span class="tilt">${nb(lang==='fr'?'Voir le projet':'View project')}</span></div>
     </a>`).join('');
 }
 const mob=()=>innerWidth<800; let lastMob=mob();
@@ -339,10 +347,10 @@ function renderProject(id){
   const i=P.findIndex(p=>p.id===id); if(i<0) return location.hash='realisations';
   const p=P[i], n=P[(i+1)%P.length];
   $('#project').innerHTML=`
-    <a href="#realisations" class="back tilt">${t('back')}</a>
-    <div class="p-head"><h1>${nm(p)}</h1><div><small>${t(p.type)}</small><p class="txt">${p[lang]}</p></div></div>
+    <a href="#realisations" class="back tilt">${nb(t('back'))}</a>
+    <div class="p-head"><h1>${nm(p)}</h1><div><small>${t(p.type)}</small><p class="txt">${nb(p[lang])}</p></div></div>
     <div class="shots">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
-    <a class="next" href="#projet/${n.id}"><span>${t('next')}</span><b>${nm(n)}</b></a>`;
+    <a class="next" href="#projet/${n.id}"><span>${nb(t('next'))}</span><b>${nm(n)}</b></a>`;
 }
 
 /* routeur par hash */
