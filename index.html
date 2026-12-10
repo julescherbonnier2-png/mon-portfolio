@@ -156,6 +156,9 @@ footer a{transition:color .2s}footer a:hover{color:#ffb599}
 @media(max-width:800px){.lbar{width:44px;height:44px;margin-top:-22px}.lbp{left:8px}.lbn{right:8px}}
 .txt,.p-head .txt{text-wrap:pretty}
 h1,h2,.next b{text-wrap:balance}
+.shots.sm{columns:auto;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-start}
+.shots.sm .shot{margin:0}
+.shots.sm img{width:auto;height:auto;max-width:100%;max-height:min(68vh,540px)}
 </style>
 </head>
 <body>
@@ -268,7 +271,7 @@ const P=[
   fr:'Exercice de mise en page d’un livret à partir du livre Je ne suis pas l’autre de Céline Saby. Texte et photographies servent de matière pour travailler la relation image/texte, le rythme de lecture et les jeux d’échelle : le contenu est un prétexte pour construire un objet éditorial.',en:'A booklet layout exercise based on Céline Saby’s book Je ne suis pas l’autre. Text and photographs are raw material for working on the image/text relationship, reading rhythm and changes of scale: the content is a pretext to build an editorial object.'},
  {id:'zoom-sur-un-detail',type:'edition',title:'Zoom sur un détail',te:'Zooming in on a detail',folder:'EDITIONS/',files:['edition-3.jpeg','edition-4.jpeg'],
   fr:'Projet d’édition.',en:'Editorial project.'},
- {id:'application-voyage',type:'web',title:'Application voyage',te:'Travel app',y:'2026',tools:'Figma',folder:'WEBS/',files:['2.jpg','5.jpg','6.jpg','3.jpg','1.jpg','4.jpg'],
+ {id:'application-voyage',type:'web',title:'Application voyage',te:'Travel app',sm:1,y:'2026',tools:'Figma',folder:'WEBS/',files:['2.jpg','5.jpg','6.jpg','3.jpg','1.jpg','4.jpg'],
   fr:'Prototype d’application mobile consacré à Mykonos, réalisé pour apprendre les bases de Figma. Lieux et activités incontournables, favoris, redirection vers les sites de réservation, avec une charte en dégradés de bleu et un effet de transparence «\u00A0liquid glass\u00A0».',en:'A mobile app prototype about Mykonos, made to learn the basics of Figma. Must-see places and activities, favourites, links out to booking sites, with a blue-gradient identity and a “liquid glass” transparency effect.'},
  {id:'avoir-20-ans',type:'photo',title:'Avoir 20 ans',te:'Being 20',y:'2026',tools:'Lightroom Classic',folder:'AVOIR-20-ANS/',files:['IMG_0916.jpg','_MG_0742.jpg','_MG_0721.jpg','_MG_0785.jpg','IMG_0467.jpg','_MG_0264.jpg','_MG_0829.jpg'],
   fr:'Série en noir et blanc réalisée en trinôme lors d’un workshop avec la photographe Anne-Cécile Esteve, sur la remise en question et la peur propres à l’âge de 20 ans. Le noir et blanc ne garde que l’émotion ; le flou et le mouvement traduisent le sentiment d’être figé, spectateur d’un monde qui ne cesse de bouger.',en:'A black-and-white series made as a trio during a workshop with the photographer Anne-Cécile Esteve, on the self-doubt and fear that come with turning 20. Black and white keeps only emotion; blur and movement convey the feeling of being frozen, watching a world that never stops moving.'},
@@ -372,7 +375,7 @@ function renderProject(id){
   $('#project').innerHTML=`
     <a href="#realisations" class="back tilt">${nb(t('back'))}</a>
     <div class="p-head"><h1>${nm(p)}</h1><div><small>${[t(p.type),p.y,p.tools].filter(Boolean).join(' · ')}</small><p class="txt">${nb(p[lang])}</p>${p.link?`<a class="tilt dl" style="margin-top:22px" href="${p.link}" target="_blank" rel="noopener">${t('proto')}</a>`:''}</div></div>
-    <div class="shots">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
+    <div class="shots${p.sm?' sm':''}">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
     <a class="next" href="#projet/${n.id}"><span>${nb(t('next'))}</span><b>${nm(n)}</b></a>`;
 }
 
