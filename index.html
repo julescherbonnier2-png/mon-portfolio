@@ -236,7 +236,7 @@ const T={
   f_school:'Formation',f_school_v:'DNMADE Graphisme, 2ème année',f_place:'Localisation',f_tools:'Outils',cv:'Télécharger mon CV',book:'Télécharger mon portfolio (PDF)',
   contact_p:"Un projet, une question, un stage ? Écrivez-moi.",foot:'Rennes, France · Disponible pour un stage',
   back:'Retour aux réalisations',title_home:'Jules Cherbonnier – Portfolio, design graphique à Rennes',enlarge:'Agrandir',close:'Fermer',prev:'Photo précédente',nextph:'Photo suivante',scroll:'Faire défiler',next:'Projet suivant',
-  all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie'},
+  all_f:'Tous',affiche:'Affiche',identite:'Identité',edition:'Édition',photo:'Photographie',web:'Web / UI',proto:'Tester le prototype'},
  en:{nav_work:'Work',nav_about:'About',nav_contact:'Contact',
   hero:'Graphic design student (DNMADE) in Rennes, France. Posters, identity, editorial, web, motion and photography.',
   all:'See all work',about_t:'About',
@@ -244,7 +244,7 @@ const T={
   f_school:'Education',f_school_v:'DNMADE Graphic Design, year 2',f_place:'Based in',f_tools:'Tools',cv:'Download my CV',book:'Download my portfolio (PDF)',
   contact_p:"A project, a question, an internship? Get in touch.",foot:'Rennes, France · Open to internships',
   back:'Back to work',title_home:'Jules Cherbonnier – Portfolio, graphic design in Rennes, France',enlarge:'Enlarge',close:'Close',prev:'Previous photo',nextph:'Next photo',scroll:'Scroll down',next:'Next project',
-  all_f:'All',affiche:'Poster',identite:'Identity',edition:'Editorial',photo:'Photography'}
+  all_f:'All',affiche:'Poster',identite:'Identity',edition:'Editorial',photo:'Photography',web:'Web / UI',proto:'Try the prototype'}
 };
 
 /* ═══════════ PROJETS ═══════════
@@ -268,6 +268,8 @@ const P=[
   fr:'Exercice de mise en page d’un livret à partir du livre Je ne suis pas l’autre de Céline Saby. Texte et photographies servent de matière pour travailler la relation image/texte, le rythme de lecture et les jeux d’échelle : le contenu est un prétexte pour construire un objet éditorial.',en:'A booklet layout exercise based on Céline Saby’s book Je ne suis pas l’autre. Text and photographs are raw material for working on the image/text relationship, reading rhythm and changes of scale: the content is a pretext to build an editorial object.'},
  {id:'zoom-sur-un-detail',type:'edition',title:'Zoom sur un détail',te:'Zooming in on a detail',folder:'EDITIONS/',files:['edition-3.jpeg','edition-4.jpeg'],
   fr:'Projet d’édition.',en:'Editorial project.'},
+ {id:'application-voyage',type:'web',title:'Application voyage',te:'Travel app',y:'2026',tools:'Figma',folder:'WEBS/',files:['2.jpg','5.jpg','6.jpg','3.jpg','1.jpg','4.jpg'],
+  fr:'Prototype d’application mobile consacré à Mykonos, réalisé pour apprendre les bases de Figma. Lieux et activités incontournables, favoris, redirection vers les sites de réservation, avec une charte en dégradés de bleu et un effet de transparence «\u00A0liquid glass\u00A0».',en:'A mobile app prototype about Mykonos, made to learn the basics of Figma. Must-see places and activities, favourites, links out to booking sites, with a blue-gradient identity and a “liquid glass” transparency effect.'},
  {id:'avoir-20-ans',type:'photo',title:'Avoir 20 ans',te:'Being 20',y:'2026',tools:'Lightroom Classic',folder:'AVOIR-20-ANS/',files:['IMG_0916.jpg','_MG_0742.jpg','_MG_0721.jpg','_MG_0785.jpg','IMG_0467.jpg','_MG_0264.jpg','_MG_0829.jpg'],
   fr:'Série en noir et blanc réalisée en trinôme lors d’un workshop avec la photographe Anne-Cécile Esteve, sur la remise en question et la peur propres à l’âge de 20 ans. Le noir et blanc ne garde que l’émotion ; le flou et le mouvement traduisent le sentiment d’être figé, spectateur d’un monde qui ne cesse de bouger.',en:'A black-and-white series made as a trio during a workshop with the photographer Anne-Cécile Esteve, on the self-doubt and fear that come with turning 20. Black and white keeps only emotion; blur and movement convey the feeling of being frozen, watching a world that never stops moving.'},
  {id:'dans-tous-ses-etats',type:'photo',title:'Dans tous ses états',te:'In All Its States',y:'2026',tools:'Lightroom Classic',folder:'DANS-TOUS-SES-ETATS/',files:['_MG_3327.jpeg','_MG_9444.jpeg','_MG_9309 - Moyenne.jpeg','_MG_9479.jpeg','IMG_3204.jpeg','_MG_0125 - Moyenne.jpeg','_MG_0135.jpeg','_MG_3388.jpeg'],
@@ -355,7 +357,7 @@ function renderHome(){
 }
 const mob=()=>innerWidth<800; let lastMob=mob();
 function renderWork(){
-  const types=['all','affiche','identite','edition','photo'];
+  const types=['all','affiche','identite','edition','web','photo'];
   $('#filters').innerHTML=types.map(k=>`<button class="tilt${k===filter?' cur':''}" data-f="${k}">${t(k==='all'?'all_f':k)}</button>`).join('');
   const list=P.filter(p=>filter==='all'||p.type===filter).sort((a,b)=>(a.home||99)-(b.home||99));
   const nc=mob()?1:2, W=[[1.5,1,1.25,1.5,1,1.25],[1,1.5,1,1.25,1.5,1]];
@@ -369,7 +371,7 @@ function renderProject(id){
   const p=P[i], n=P[(i+1)%P.length];
   $('#project').innerHTML=`
     <a href="#realisations" class="back tilt">${nb(t('back'))}</a>
-    <div class="p-head"><h1>${nm(p)}</h1><div><small>${[t(p.type),p.y,p.tools].filter(Boolean).join(' · ')}</small><p class="txt">${nb(p[lang])}</p></div></div>
+    <div class="p-head"><h1>${nm(p)}</h1><div><small>${[t(p.type),p.y,p.tools].filter(Boolean).join(' · ')}</small><p class="txt">${nb(p[lang])}</p>${p.link?`<a class="tilt dl" style="margin-top:22px" href="${p.link}" target="_blank" rel="noopener">${t('proto')}</a>`:''}</div></div>
     <div class="shots">${p.files.map(f=>`<figure class="shot">${img(p,f)}</figure>`).join('')}</div>
     <a class="next" href="#projet/${n.id}"><span>${nb(t('next'))}</span><b>${nm(n)}</b></a>`;
 }
